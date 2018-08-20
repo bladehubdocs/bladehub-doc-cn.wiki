@@ -1,5 +1,5 @@
 ## 基本概念
-**开发使用前请务必熟悉一下基本概念**
+**开发使用前请务必熟悉以下基本概念**
 
 ### Sp/Front/Back/TradeContext
 * Sp 是交易所，即ServiceProvider。
@@ -20,6 +20,21 @@
 
 在各个不同的语境下，只要是关乎某个TradeContext，Price/Amount/Volume，都表示上述含义。
 
+### 买卖
+把back转换成front的过程叫做买。
+把front转换成back的过程叫做卖。
+
+### 与正负数
+系统中所有涉及amount的，正数位买，负数为卖。
+所有数据总结中，不论名称如何，正数位盈利，负数为亏损。
+比如手续费的总结中，如果为负数，表示支付手续费，如果为正数表示赚取手续费。
+
+### PNL
+Profit & Loss
+
+### 时间
+系统中所有出现时间相关的，单位全部是毫秒ms。
+如果是日期则为`unix timestamp`的毫秒数
 
 ## 数据概念
 ### Shot
@@ -34,6 +49,32 @@
 * max   // 最高价格
 * min   // 最低价格
 
+### DepthLevelData
+`DepthLevelData` 是深度信息中的一层信息，形式为一个数组，[Price,Amount,Time,Count]。区中price和amount是确定有的。time和count则根据具体情况提供。
+
+### PositionInfo
+`PositionInfo` 是对某一类单的聚合包含一下信息
+* front
+* back
+* position // 平均成交价，price
+* amount   // 仓位，持仓量
+* closed   // boolean，是否平仓了，如果平仓了，position为0，amount为0
+* realizedPNL // PNL实际产生的利润（亏损）
+
+### MyOrder
+用户创建的Order包含以下字段,
+* sp
+* front
+* back
+* price
+* amount
+* pid        // 本地订单号
+* id         // 远程订单含
+* intentAt   // 创建时间（pending）
+* createdAt  // 创建时间（book）
+* postOnly   // boolean. Maker only 否则取消，不同的平台不一定支持。
+* market     // boolean. 市价单，默认为限价单。
+* 
 
 
 ## 逻辑
