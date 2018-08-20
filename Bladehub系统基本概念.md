@@ -24,12 +24,16 @@
 ## 数据概念
 ### Shot
 `Shot` 包含买一卖一信息。
+* buy1
+* sell1
+
 ### Aggregation
 `Aggregation` 表示聚合信息，一般包含一个时间段内的统计信息，不同的场景下拿到的Aggregation可能会有出入。目前包含
 * begin // 开始价格
 * end   // 结束价格
 * max   // 最高价格
 * min   // 最低价格
+
 
 
 ## 逻辑
