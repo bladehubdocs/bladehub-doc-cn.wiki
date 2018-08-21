@@ -1,6 +1,8 @@
 ## 基本概念
 **开发使用前请务必熟悉以下基本概念**，这些概念不会直接指导开发代码，但是理解了这些概念之后，才能正确快速的写出稳定盈利的逻辑。
 
+目前所有的代码都是通过javascript实现，因此您可能需要具备简单的javascript基础。但一切都非常简单，我们也会在我们的策略书写入门中介绍简单的javascript功能。
+
 ### Sp/Front/Back/TradeContext
 * Sp 是交易所，即ServiceProvider。
 * Front是交易对中的Base，比如BTC/USDT中的BTC。
