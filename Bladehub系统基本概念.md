@@ -53,7 +53,7 @@ Profit & Loss
 `DepthLevelData` 是深度信息中的一层信息，形式为一个数组，[Price,Amount,Time,Count]。区中price和amount是确定有的。time和count则根据具体情况提供。
 
 ### PositionInfo
-`PositionInfo` 是对某一类单的聚合包含一下信息
+`PositionInfo` 是对某一类`MyOrder`（订单）的聚合包含一下信息
 * front
 * back
 * position // 平均成交价，price
@@ -62,7 +62,7 @@ Profit & Loss
 * realizedPNL // PNL实际产生的利润（亏损）
 
 ### MyOrder
-用户创建的Order包含以下字段,
+`MyOrder`即用户创建的Order包含以下字段,
 * sp
 * front
 * back
@@ -95,4 +95,4 @@ Profit & Loss
 
 Bladehub的操作模式基本上都是，异步创建订单，并且在下一个tick进行状态检查、计算、处理等操作。tick并不简单的是字面的时钟周期，在部分情况下，用户可以指定tick的触发规则为检测到某种变化，比如订单状态变化，深度更新等等。但目前tick主要是固定的时钟周期。
 
-## 逻辑
+
