@@ -15,7 +15,7 @@ public orders: OrderManager = new OrderManager()
 
 ### BalanceManager
 与OrderManager类似，BalanceManager负责管理用户虚拟货币余额数据，包括可用余额和全部余额。这里需要注意的是，由于各交易所币种名称可能各不相同，系统用户币种会与交易所显示币种名称会有所不同。我们在内部维护了一个所有币种的列表，并在Client中维护币种映射列表，如bitfinex的usd对应系统的usdt。
-* 属性)
+* 属性
 ```
 // 全部余额
 balance: BalanceManager = new BalanceManager()
