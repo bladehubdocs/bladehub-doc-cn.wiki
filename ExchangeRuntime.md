@@ -6,7 +6,8 @@ ExchangeRuntime使将系统能够与各大交易所进行实时交互，我们�
 TradeContext是一个交易上下文，包括交易所名称(*sp*)、Base交易对(*front*)、Quote交易对(*back*)等信息。
 
 ### OrderManager
-OrderManager用于管理用户订单，这里的用户订单是已经将交易所内部订单数据转化为系统订单数据[MyOrder](https://github.com/NStal/bladehub-doc-cn/wiki/Bladehub%E7%B3%BB%E7%BB%9F%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5#myorder)。ExchangeRuntime会在每次订单发生变化时(不管是通过API造成的订单变化还是远程推送来的订单)都会对订单进行及时更新并发出事件。
+OrderManager用于管理用户订单，这里的用户订单是已经将交易所内部订单数据转化为系统订单数据[MyOrder](https://github.com/NStal/bladehub-doc-cn/wiki/Bladehub%E7%B3%BB%E7%BB%9F%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5#myorder)。
+ExchangeRuntime会在每次订单发生变化时(不管是通过API造成的订单变化还是远程推送来的订单)都会对订单进行及时更新并发出事件。
 * 属性
 ```
 public orders: OrderManager = new OrderManager()
@@ -14,9 +15,12 @@ public orders: OrderManager = new OrderManager()
 
 ### BalanceManager
 与OrderManager类似，BalanceManager负责管理用户虚拟货币余额数据，包括可用余额和全部余额。这里需要注意的是，由于各交易所币种名称可能各不相同，系统用户币种会与交易所显示币种名称会有所不同。我们在内部维护了一个所有币种的列表，并在Client中维护币种映射列表，如bitfinex的usd对应系统的usdt。
-* 属性(全部余额)
+* 属性)
 ```
+// 全部余额
 balance: BalanceManager = new BalanceManager()
+// 可用余额
+usableBalance: BalanceManager = new BalanceManager()
 ```
 
 ## 交易
@@ -26,7 +30,7 @@ createOrder方法通过调用Client创建订单API生成MyOrder对象并更新Or
 * amount： 必选参数，下单数量，表示用户买或卖的货币数量而非交易总额。
 * marketOnly：可选参数，true表示市价单，false表示限价单，默认false。
 * postOnly：可选参数，true表示创建postOnly订单，false为普通订单。
-
+* 
 postOnly: 部分交易所(如[bitmex](https://www.bitmex.com/))支持的订单类型，表示一种只接受无法立即成交的限价单，保证用户能够赚取差价，若该订单会立即成交会被交易所取消。
 
 部分交易所如[kucoin](https://www.kucoin.com/)不支持市价单以及大部分交易所不支持postOnly订单，若相应的值设为true，该方法会作相应的错误提示。
@@ -70,14 +74,15 @@ this.orders.emit("orders", this.orders.orders.slice())
 
 * 更新余额
 ```
-// all: MarketCoreService.BalanceList
-this.runtime.balance.sync(all_balance)
+// all, available: MarketCoreService.BalanceList
+this.runtime.balance.sync(all)
+this.runtime.balance.sync(available)
 ```
 * 发送余额事件
 ```
-// available, all: MarketCoreService.BalanceList
 this.runtime.events.emit("balance", {
     available,
     all
 })
 ```
+
