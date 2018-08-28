@@ -1,17 +1,23 @@
+
 ## 概念
 ExchangeRuntime使将系统能够与各大交易所进行实时交互，我们通过ExchangeRuntime将交易所层次不齐的API统一起来以实现内部一致的功能。其主要功能是对接交易所API进行实时交易并获取用户交易相关数据，如订单数据和当前用户余额等。每个交易所都有各自的ExchangeRuntime通过基类实现统一的接口，下面就ExchangeRuntime相关概念进行简单的说明。
-
-### Client
-我们将交易所API抽象为一个Client供ExchangeRuntime等使用，Client负责实现交易所API，给外部提供交易API、行情API及websocket数据订阅。而ExchangeRuntime则会调用其Client API方法创建订单、取消订单、获取用户余额数据等。
 
 ### TradeContext
 TradeContext是一个交易上下文，包括交易所名称(*sp*)、Base交易对(*front*)、Quote交易对(*back*)等信息。
 
 ### OrderManager
 OrderManager用于管理用户订单，这里的用户订单是已经将交易所内部订单数据转化为系统订单数据[MyOrder](https://github.com/NStal/bladehub-doc-cn/wiki/Bladehub%E7%B3%BB%E7%BB%9F%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5#myorder)。ExchangeRuntime会在每次订单发生变化时(不管是通过API造成的订单变化还是远程推送来的订单)都会对订单进行及时更新并发出事件。
+* 属性
+```
+public orders: OrderManager = new OrderManager()
+```
 
 ### BalanceManager
 与OrderManager类似，BalanceManager负责管理用户虚拟货币余额数据，包括可用余额和全部余额。这里需要注意的是，由于各交易所币种名称可能各不相同，系统用户币种会与交易所显示币种名称会有所不同。我们在内部维护了一个所有币种的列表，并在Client中维护币种映射列表，如bitfinex的usd对应系统的usdt。
+* 属性(全部余额)
+```
+balance: BalanceManager = new BalanceManager()
+```
 
 ## 交易
 ### createOrder
@@ -22,10 +28,54 @@ createOrder方法通过调用Client创建订单API生成MyOrder对象并更新Or
 * postOnly：可选参数，true表示创建postOnly订单，false为普通订单。
 postOnly: 部分交易所(如[bitmex](https://www.bitmex.com/))支持的订单类型，表示一种只接受无法立即成交的限价单，保证用户能够赚取差价，若该订单会立即成交会被交易所取消。
 部分交易所如[kucoin](https://www.kucoin.com/)不支持市价单以及大部分交易所不支持postOnly订单，若相应的值设为true，该方法会作相应的错误提示。
+* 创建订单
+```
+// runtime: MarketCoreService.ExchangeRuntime
+// sp: okex
+// front: btc
+// back: usdt
+// return: MarketCoreService.MyOrder
+let order = runtime.createOrder({
+    price: 6000,
+    amount: -1,
+    marketOnly: false,
+    postOnly: false
+})
+```
 
 ### cancelOrder
 cancelOrder方法通过调用Client相应API取消用户订单。订单取消成功后，该订单状态设为“canceled”，否则为“error”，然后更新订单。
+* 取消订单
+```
+// return: MarketCoreService.MyOrder
+let order = runtime.cancelOrder({
+    pid: c989629f-feca-4bda-8040-bada98a04216
+})
+```
 
 ### orders & balance
-系统通过websocket订阅用户orders和balance数据或者轮询调用API的方式实时更新用户订单列表和余额数据。若交易所支持websocket，则优先使用websocket。若只支持API调用的方式，我们将调用API的行为抽象出来，其一是轮询调用，其二是在创建市价单成功后再次调用API，在API调用频率允许的情况下保证订单和余额数据的及时更新。
+系统通过websocket订阅用户orders和balance数据或者轮询调用API的方式实时更新用户订单列表和余额数据。
+* 更新订单
+```
+// order: MarketCoreService.MyOrder
+this.orders.update(order)
+```
+* 发送订单事件
+```
+this.orders.emit("order", order)
+this.orders.emit("orders", this.orders.orders.slice())
+```
 
+* 更新余额
+```
+// all: MarketCoreService.BalanceList
+this.runtime.balance.sync(all_balance)
+```
+* 发送余额事件
+```
+// available, all: MarketCoreService.BalanceList
+this.runtime.events.emit("balance", {
+    available,
+    all
+})
+```
