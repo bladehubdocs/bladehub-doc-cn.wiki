@@ -28,6 +28,7 @@ createOrder方法通过调用Client创建订单API生成MyOrder对象并更新Or
 * postOnly：可选参数，true表示创建postOnly订单，false为普通订单。
 
 postOnly: 部分交易所(如[bitmex](https://www.bitmex.com/))支持的订单类型，表示一种只接受无法立即成交的限价单，保证用户能够赚取差价，若该订单会立即成交会被交易所取消。
+
 部分交易所如[kucoin](https://www.kucoin.com/)不支持市价单以及大部分交易所不支持postOnly订单，若相应的值设为true，该方法会作相应的错误提示。
 * 创建订单
 ```
