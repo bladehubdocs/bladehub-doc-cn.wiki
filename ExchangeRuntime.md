@@ -105,6 +105,7 @@ let order = runtime.cancelOrder({
 
 ### cancelOrders
 ```
+return: MarketCoreService.MyOrder[]
 cancelOrders(options: {
         pid: string
     }[], callback: Callback<MyOrder[]> = () => { }): MyOrder[]
