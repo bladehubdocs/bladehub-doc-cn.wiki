@@ -113,21 +113,21 @@ this.runtime.events.emit("balance", {
 
 列（ex）- 交易所名称
 
-A1 - createOrder
+A1 - createOrder：创建单个订单
 
-A2 - cancelOrder
+A2 - cancelOrder：取消单个订单
 
-A3 - createOrders
+A3 - createOrders：批量创建订单
 
-A4 - cancelOrders
+A4 - cancelOrders：批量取消订单
 
-A5 - cancelAll
+A5 - cancelAll：取消所有订单
 
-A6 - setLeverage
+A6 - setLeverage：设置杠杆
 
-A7 - appendMargin
+A7 - appendMargin：追加保证金
 
-A8 - closePosition
+A8 - closePosition：关闭仓位
 
 S  - 交易所本身不支持该api，由其对应api模拟所得。如**createOrders**是由**createOrder**异步模拟的
 
