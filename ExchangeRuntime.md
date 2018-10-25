@@ -162,7 +162,7 @@ this.runtime.events.emit("balance", {
 |    **coinex**   |  Y |  Y |  S |  S |  N |  N |  N |  N |
 |   **binance**   |  Y |  Y |  S |  S |  N |  N |  N |  N |
 |    **fcoin**    |  Y |  Y |  S |  S |  N |  N |  N |  N |
-|    **kucoin**   |  Y |  Y |  S |  S |  N |  N |  N |  N |
+|    **kucoin**   |  Y |  Y |  S |  S |  Y |  N |  N |  N |
 |    **bitmex**   |  Y |  Y |  Y |  Y |  Y |  Y |  Y |  Y |
 |   **ethfinex**  |  Y |  Y |  S |  S |  N |  N |  N |  N |
 |    **hadax**    |  Y |  Y |  S |  S |  N |  N |  N |  N |
