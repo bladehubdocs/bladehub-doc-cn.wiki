@@ -42,7 +42,7 @@ createOrder方法通过调用原生交易所api生成MyOrder对象并更新Order
 postOnly: 部分交易所(如[bitmex](https://www.bitmex.com/))支持的订单类型，表示一种只接受无法立即成交的限价单，保证用户能够赚取差价，若该订单会立即成交会被交易所取消。
 
 部分交易所如[kucoin](https://www.kucoin.com/)不支持市价单以及大部分交易所不支持postOnly订单，若相应的值设为true，该方法会作相应的错误提示。
-* 创建订单
+* 创建订单实例
 ```
 // runtime: MarketCoreService.ExchangeRuntime
 // sp: okex  front: btc  back: usdt
@@ -52,6 +52,8 @@ let order = runtime.createOrder({
     amount: -1,
     marketOnly: false,
     postOnly: false
+}, (err, result) => {
+// do something
 })
 ```
 ### createOrders
@@ -64,7 +66,7 @@ createOrders(options: {
     }[], callback: Callback<MyOrder[]> = () => { }): MyOrder[]
 ```
 批量创建订单，若交易所原生api不支持批量创建，则由**createOrder**模拟所得。
-* 创建多个订单
+* 创建多个订单实例
 ```
 // runtime: MarketCoreService.ExchangeRuntime
 // sp: okex  front: btc  back: usdt
@@ -79,16 +81,44 @@ let orders = runtime.createOrders([{
     amount: 1,
     marketOnly: false,
     postOnly: false
-}])
+}], (err, result) => {
+// do something
+})
 ```
 
 ### cancelOrder
+```
+cancelOrder(option: {
+        pid: string
+    }, callback: Callback<MyOrder> = () => { }): MyOrder
+```
 cancelOrder方法通过调用原生交易所api取消用户订单。订单取消成功后，该订单状态设为“canceled”，否则为“error”，然后更新订单。
-* 取消订单
+* 取消订单实例
 ```
 // return: MarketCoreService.MyOrder
 let order = runtime.cancelOrder({
     pid: c989629f-feca-4bda-8040-bada98a04216
+}, (err, result) => {
+// do something
+})
+```
+
+### cancelOrders
+```
+cancelOrders(options: {
+        pid: string
+    }[], callback: Callback<MyOrder[]> = () => { }): MyOrder[]
+```
+批量取消订单，若交易所原生api不支持批量取消，则由**cancelOrder**模拟所得。
+
+* 取消多个订单实例
+```
+let orders = runtime.cancelOrders([{
+    pid: "fec2595b-b82a-491c-8ad1-bd0b1fe8d9e2"
+}, {
+    pid: "f0063f0c-1804-44d9-b7d6-6230040b4980"
+}], (err, result) => {
+// do something
 })
 ```
 
