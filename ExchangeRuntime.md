@@ -3,7 +3,7 @@
 ExchangeRuntime使将系统能够与各大交易所进行实时交互，我们通过ExchangeRuntime将交易所层次不齐的API统一起来以实现内部一致的功能。其主要功能是对接交易所API进行实时交易并获取用户交易相关数据，如订单数据和当前用户余额等。每个交易所都有各自的ExchangeRuntime通过基类实现统一的接口，下面就ExchangeRuntime相关概念进行简单的说明。
 
 ### TradeContext
-TradeContext是一个交易上下文，包括交易所名称(*sp*)、Base交易对(*front*)、Quote交易对(*back*)等信息。
+TradeContext是一个交易上下文，包含交易所名称(*sp*)、Base货币(*front*)、Quote货币(*back*)等信息。
 
 ### OrderManager
 OrderManager用于管理用户订单，这里的用户订单是已经将交易所内部订单数据转化为系统订单数据[MyOrder](https://github.com/NStal/bladehub-doc-cn/wiki/Bladehub%E7%B3%BB%E7%BB%9F%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5#myorder)。
