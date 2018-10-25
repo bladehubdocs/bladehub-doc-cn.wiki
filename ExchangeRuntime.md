@@ -109,9 +109,9 @@ this.runtime.events.emit("balance", {
 
 表格说明：
 
-行（API）表示api名称
+行（api）- api名称
 
-列（ex）表示交易所名称
+列（ex）- 交易所名称
 
 A1 - createOrder
 
@@ -129,8 +129,8 @@ A7 - appendMargin
 
 A8 - closePosition
 
-S  - 表示该api交易所本身不支持，由对应api模拟所得。如**createOrders**是由**createOrder**异步模拟的
+S  - 该api交易所本身不支持，由对应api模拟所得。如**createOrders**是由**createOrder**异步模拟的
 
-Y  - 表示系统支持该api并调用交易所原生api
+Y  - 系统支持该api并调用交易所原生api
 
-N  - 表示系统不支持该api
+N  - 系统不支持该api
