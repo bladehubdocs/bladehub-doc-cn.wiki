@@ -14,7 +14,7 @@ public orders: OrderManager = new OrderManager()
 ```
 
 ### BalanceManager
-与OrderManager类似，BalanceManager负责管理用户虚拟货币余额数据，包括可用余额和全部余额。这里需要注意的是，由于各交易所币种名称可能各不相同，系统用户币种会与交易所显示币种名称会有所不同。我们在内部维护了一个所有币种的列表，并在Client中维护币种映射列表，如bitfinex的usd对应系统的usdt。
+与OrderManager类似，BalanceManager负责管理用户虚拟货币余额数据，包括可用余额和全部余额。这里需要注意的是，由于各交易所币种名称可能各不相同，系统用户币种会与交易所显示币种名称会有所不同。我们在内部维护了一个所有币种的列表和币种映射列表，如bitfinex的usd对应系统的usdt。
 * 属性
 ```
 // 全部余额
@@ -25,7 +25,7 @@ usableBalance: BalanceManager = new BalanceManager()
 
 ## 交易
 ### createOrder
-createOrder方法通过调用Client创建订单API生成MyOrder对象并更新OrderManager相应的订单，目前支持以下参数：
+createOrder方法通过调用原生交易所api生成MyOrder对象并更新OrderManager相应的订单，目前支持以下参数：
 * price: 必选参数，下单价格。
 * amount： 必选参数，下单数量，表示用户买或卖的货币数量而非交易总额。
 * marketOnly：可选参数，true表示市价单，false表示限价单，默认false。
@@ -37,9 +37,7 @@ postOnly: 部分交易所(如[bitmex](https://www.bitmex.com/))支持的订单�
 * 创建订单
 ```
 // runtime: MarketCoreService.ExchangeRuntime
-// sp: okex
-// front: btc
-// back: usdt
+// sp: okex  front: btc  back: usdt
 // return: MarketCoreService.MyOrder
 let order = runtime.createOrder({
     price: 6000,
@@ -48,9 +46,27 @@ let order = runtime.createOrder({
     postOnly: false
 })
 ```
+### createOrders
+批量创建订单，若交易所不支持批量创建，则由**createOrder**模拟所得。
+```
+// runtime: MarketCoreService.ExchangeRuntime
+// sp: okex  front: btc  back: usdt
+// return: MarketCoreService.MyOrder[]
+let orders = runtime.createOrders([{
+    price: 6000,
+    amount: -1,
+    marketOnly: false,
+    postOnly: false
+}, {
+    price: 6000,
+    amount: 1,
+    marketOnly: false,
+    postOnly: false
+}])
+```
 
 ### cancelOrder
-cancelOrder方法通过调用Client相应API取消用户订单。订单取消成功后，该订单状态设为“canceled”，否则为“error”，然后更新订单。
+cancelOrder方法通过调用原生交易所api取消用户订单。订单取消成功后，该订单状态设为“canceled”，否则为“error”，然后更新订单。
 * 取消订单
 ```
 // return: MarketCoreService.MyOrder
