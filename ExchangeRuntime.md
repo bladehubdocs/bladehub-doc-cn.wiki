@@ -26,10 +26,15 @@ usableBalance: BalanceManager = new BalanceManager()
 ## 交易
 ### createOrder
 createOrder(option: {
+
         price: number,
+
         amount: number,
+
         marketOnly?: boolean
+
         postOnly?: boolean
+
     }, callback: Callback<MyOrder> = () => { }): MyOrder
 
 createOrder方法通过调用原生交易所api生成MyOrder对象并更新OrderManager相应的订单，目前支持以下参数：
@@ -55,10 +60,15 @@ let order = runtime.createOrder({
 ```
 ### createOrders
 createOrders(options: {
+
         price: number,
+
         amount: number,
+
         marketOnly?: boolean,
+
         postOnly?: boolean
+
     }[], callback: Callback<MyOrder[]> = () => { }): MyOrder[]
 
 批量创建订单，若交易所原生api不支持批量创建，则由**createOrder**模拟所得。
