@@ -61,7 +61,7 @@ createOrders(options: {
         postOnly?: boolean
     }[], callback: Callback<MyOrder[]> = () => { }): MyOrder[]
 
-批量创建订单，若交易所不支持批量创建，则由**createOrder**模拟所得。
+批量创建订单，若交易所原生api不支持批量创建，则由**createOrder**模拟所得。
 * 创建多个订单
 ```
 // runtime: MarketCoreService.ExchangeRuntime
