@@ -105,7 +105,7 @@ let order = runtime.cancelOrder({
 
 ### cancelOrders
 ```
-return: MarketCoreService.MyOrder[]
+// return: MarketCoreService.MyOrder[]
 cancelOrders(options: {
         pid: string
     }[], callback: Callback<MyOrder[]> = () => { }): MyOrder[]
@@ -114,6 +114,7 @@ cancelOrders(options: {
 
 * 取消多个订单实例
 ```
+// return: MarketCoreService.MyOrder[]
 let orders = runtime.cancelOrders([{
     pid: "fec2595b-b82a-491c-8ad1-bd0b1fe8d9e2"
 }, {
