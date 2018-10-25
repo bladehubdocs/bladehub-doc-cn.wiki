@@ -86,3 +86,51 @@ this.runtime.events.emit("balance", {
 })
 ```
 
+## API
+### 各交易所API支持情况表格
+
+|      ex/api     | A1 | A2 | A3 | A4 | A5 | A6 | A7 | A8 |
+|:-----------:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+|   **bitfinex**  |  Y |  Y |  S |  S |  N |  N |  N |  N |
+|     **okex**    |  Y |  Y |  S |  S |  N |  N |  N |  N |
+|    **huobi**    |  Y |  Y |  S |  S |  N |  N |  N |  N |
+|    **coinex**   |  Y |  Y |  S |  S |  N |  N |  N |  N |
+|   **binance**   |  Y |  Y |  S |  S |  N |  N |  N |  N |
+|    **fcoin**    |  Y |  Y |  S |  S |  N |  N |  N |  N |
+|    **kucoin**   |  Y |  Y |  S |  S |  N |  N |  N |  N |
+|    **bitmex**   |  Y |  Y |  Y |  Y |  Y |  Y |  Y |  Y |
+|   **ethfinex**  |  Y |  Y |  S |  S |  N |  N |  N |  N |
+|    **hadax**    |  Y |  Y |  S |  S |  N |  N |  N |  N |
+|   **bitstamp**  |  N |  N |  N |  N |  N |  N |  N |  N |
+|    **lbank**    |  Y |  Y |  S |  S |  N |  N |  N |  N |
+|     **bcex**    |  Y |  Y |  S |  S |  N |  N |  N |  N |
+|    **kraken**   |  N |  N |  N |  N |  N |  N |  N |  N |
+| **coinbasePro** |  N |  N |  N |  N |  N |  N |  N |  N |
+
+表格说明：
+
+行（API）表示api名称
+
+列（ex）表示交易所名称
+
+A1 - createOrder
+
+A2 - cancelOrder
+
+A3 - createOrders
+
+A4 - cancelOrders
+
+A5 - cancelAll
+
+A6 - setLeverage
+
+A7 - appendMargin
+
+A8 - closePosition
+
+S  - 表示该api交易所本身不支持，由对应api模拟所得。如**createOrders**是由**createOrder**异步模拟的
+
+Y  - 表示系统支持该api并调用交易所原生api
+
+N  - 表示系统不支持该api
