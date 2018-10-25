@@ -129,7 +129,7 @@ A7 - appendMargin
 
 A8 - closePosition
 
-S  - 该api交易所本身不支持，由对应api模拟所得。如**createOrders**是由**createOrder**异步模拟的
+S  - 交易所本身不支持该api，由其对应api模拟所得。如**createOrders**是由**createOrder**异步模拟的
 
 Y  - 系统支持该api并调用交易所原生api
 
