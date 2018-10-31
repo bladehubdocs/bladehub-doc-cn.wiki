@@ -147,7 +147,7 @@ Bucket 是用于归档和计量策略的单元，同时也是存放 Decider/Exec
 
 
 #### Decider
-Decider 可以控制 Executor 的执行时机。不需要 Decider 控制执行 Excutor 的情况，可以选择 `OnceDecider`：在Decider 创建后自动执行 Executor。
+Decider 可以控制 Executor 的执行时机。不需要 Decider 控制执行 Excutor 的情况，可以选择 `OnceDecider`：在Decider 创建后立即执行 Executor。
 
 Decider 通过触发事件，来执行 Executor，Executor 从属于这个 Decider。从设计上 Decider 可以拥有多个 Executor，但目前一个 Decider 只支持一个 Executor。
 
