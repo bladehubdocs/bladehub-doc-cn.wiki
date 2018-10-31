@@ -176,7 +176,7 @@ BladeHub 的量化策略通过编写 Executor 文件来实现。目前 Executor 
 BladeHub 提供了 Executor 文件的编辑环境和调试环境。
 
 
-![Executor编辑环境](https://github.com/NStal/bladehub-doc-cn/blob/master/user_manual/executor-editor.png)
+![Executor编辑环境](https://github.com/NStal/bladehub-doc-cn/blob/master/user-manual/executor-editor.png)
 
 
 #### Executor 文件
@@ -199,7 +199,7 @@ Executor 编辑器分为：文件树、代码编辑器。
 
 可以对 Executor 文件进行操作：
 
-![Executor 文件编辑操作](https://github.com/NStal/bladehub-doc-cn/blob/master/user_manual/executor-code-editor-toolbar.png)
+![Executor 文件编辑操作](https://github.com/NStal/bladehub-doc-cn/blob/master/user-manual/executor-code-editor-toolbar.png)
 
 * **保存**
 将编辑结果保存至本地 Executor 文件。
@@ -219,7 +219,7 @@ Executor 调试器用于调试 Executor 文件和查看指定 Executor 实例的
 
 调试器可以通过连接（`Attach`）至当前编辑 Executor 文件对应的 Executor 实例的方式来进行调试：
 
-![Executor 调试](https://github.com/NStal/bladehub-doc-cn/blob/master/user_manual/executor-debugger.png)
+![Executor 调试](https://github.com/NStal/bladehub-doc-cn/blob/master/user-manual/executor-debugger.png)
 
 
 
