@@ -12,14 +12,14 @@ BladeHub 旨在提供数字货币交易相关的高可用、标准化、智能�
 使用邮箱、用户名注册登录。
 
 
-![注册](https://github.com/NStal/bladehub-doc-cn/blob/master/user_manual/register.png)
+![注册](https://github.com/NStal/bladehub-doc-cn/blob/master/user-manual/register.png)
 
 
 ### 本地安全密码
 设置“本地安全密码”来加密储存在本地的敏感数据，如交易所密钥等。
 
 
-![本地密码](https://github.com/NStal/bladehub-doc-cn/blob/master/user_manual/local-password.png)
+![本地密码](https://github.com/NStal/bladehub-doc-cn/blob/master/user-manual/local-password.png)
 
 
 
@@ -29,7 +29,8 @@ BladeHub 旨在提供数字货币交易相关的高可用、标准化、智能�
 
 在交易所-交易对面板选择指定交易所和交易对，来查看对应信息。
 
-
+ 
+![选择交易所-交易对](https://github.com/NStal/bladehub-doc-cn/blob/master/user-manual/global-trading/1.png)
 
 
 ### K线图/深度图
@@ -45,6 +46,9 @@ BladeHub 旨在提供数字货币交易相关的高可用、标准化、智能�
 ### 全网交易
 选择已经添加的交易所API密钥或者添加新密钥，在对应交易所进行交易。
 
+
+![添加交易所密钥](https://github.com/NStal/bladehub-doc-cn/blob/master/user-manual/global-trading/2.png)
+
 添加交易所API密钥的详细说明，可以查看“密钥管理”。
 
 
@@ -57,15 +61,25 @@ BladeHub 旨在提供数字货币交易相关的高可用、标准化、智能�
 点击新增标签页。
 
 
+![新增标签页](https://github.com/NStal/bladehub-doc-cn/blob/master/user-manual/realtime-analysis/1.png)
+
 
 ### 聚合图表
 在交易所-交易对面板选择交易所和交易对，所选交易对会被添加至交易对列表面板。
+
+![选择交易对](https://github.com/NStal/bladehub-doc-cn/blob/master/user-manual/realtime-analysis/2.png)
+
 
 交易对对比列表面板支持对其中的交易对进行“显示/隐藏”、“删除”、“固定显示”、“跳转至交易所信息图表”等操作。
 
 可以通过选择不同时段来切换图表显示时间区域，可以单独设置时间间隔、按照间隔快速切换时段，也可以选择“实时”来自动更新实时信息。
 
-在聚合图表上框选区域可以获得框选区域内的对比统计信息和交易详情。
+![选择时段](https://github.com/NStal/bladehub-doc-cn/blob/master/user-manual/realtime-analysis/3.png)
+
+
+在聚合图表上框选区域可以获取框选区域内的统计信息和交易详情。
+
+![框选统计](https://github.com/NStal/bladehub-doc-cn/blob/master/user-manual/realtime-analysis/4.png)
 
 
 
@@ -84,6 +98,10 @@ BladeHub 旨在提供数字货币交易相关的高可用、标准化、智能�
 鼠标移动到行情列表，聚合图表上会显示对应箭头标注。
 
 波动发生会播放声音提示。
+
+
+![行情监控](https://github.com/NStal/bladehub-doc-cn/blob/master/user-manual/realtime-analysis/5.png)
+
 
 
 
@@ -125,7 +143,7 @@ Bucket 是用于归档和计量策略的单元，同时也是存放 Decider/Exec
 
 选择 Bucket 类型创建指定类型 Bucket。
 
-
+![创建 Bucket](https://github.com/NStal/bladehub-doc-cn/blob/master/user-manual/strategy-broker/1.png)
 
 
 #### Decider
@@ -134,6 +152,8 @@ Decider 可以控制 Executor 的执行时机。不需要 Decider 控制执行 E
 Decider 通过触发事件，来执行 Executor，Executor 从属于这个 Decider。从设计上 Decider 可以拥有多个 Executor，但目前一个 Decider 只支持一个 Executor。
 
 选择 Decider 类型和 Executor 创建 Decider。
+
+![创建 Decider](https://github.com/NStal/bladehub-doc-cn/blob/master/user-manual/strategy-broker/2.png)
 
 
 
@@ -147,7 +167,7 @@ Executor 负责执行具体策略。
 
 也可以在创建 Decider 时创建新的 Executor 文件，或者选择编写好的 Executor 文件，来创建 Executor 实例。
 
-
+![创建 Executor](https://github.com/NStal/bladehub-doc-cn/blob/master/user-manual/strategy-broker/3.png)
 
 
 ### 编写策略
