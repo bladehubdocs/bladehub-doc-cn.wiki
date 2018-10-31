@@ -49,7 +49,7 @@ BladeHub 旨在提供数字货币交易相关的高可用、标准化、智能�
 
 ![添加交易所密钥](https://github.com/NStal/bladehub-doc-cn/blob/master/user-manual/global-trading/2.png)
 
-添加交易所API密钥的详细说明，可以查看“密钥管理”。
+添加交易所API密钥的详细说明，可以参考[密钥管理](#密钥管理)。
 
 
 
@@ -206,7 +206,7 @@ Executor 编辑器分为：文件树、代码编辑器。
 
 * **保存并重载（`Reload`）**
 保存文件结果，并将编辑后的 Executor  文件重载至当前正在调试的 Executor 实例。
-Executor 实例重载功能可以参考[Executor 调试器](/#executor-调试器)部分的说明。
+Executor 实例重载功能可以参考[Executor 调试器](#executor-调试器)。
 
 * **文本搜索和替换**
 代码编辑器支持文本搜索和批量替换功能。
