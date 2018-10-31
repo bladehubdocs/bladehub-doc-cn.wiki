@@ -12,12 +12,14 @@ BladeHub 旨在提供数字货币交易相关的高可用、标准化、智能�
 使用邮箱、用户名注册登录。
 
 
+![注册](https://github.com/NStal/bladehub-doc-cn/blob/master/user_manual/register.png)
 
 
 ### 本地安全密码
 设置“本地安全密码”来加密储存在本地的敏感数据，如交易所密钥等。
 
 
+![本地密码](https://github.com/NStal/bladehub-doc-cn/blob/master/user_manual/local-password.png)
 
 
 
@@ -154,6 +156,7 @@ BladeHub 的量化策略通过编写 Executor 文件来实现。目前 Executor 
 BladeHub 提供了 Executor 文件的编辑环境和调试环境。
 
 
+![Executor编辑环境](https://github.com/NStal/bladehub-doc-cn/blob/master/user_manual/executor-editor.png)
 
 
 #### Executor 文件
@@ -176,6 +179,8 @@ Executor 编辑器分为：文件树、代码编辑器。
 
 可以对 Executor 文件进行操作：
 
+![Executor 文件编辑操作](https://github.com/NStal/bladehub-doc-cn/blob/master/user_manual/executor-code-editor-toolbar.png)
+
 * **保存**
 将编辑结果保存至本地 Executor 文件。
 
@@ -193,6 +198,10 @@ Executor 实例重载功能可以参考[Executor 调试器](/#executor-调试器
 Executor 调试器用于调试 Executor 文件和查看指定 Executor 实例的运行情况。
 
 调试器可以通过连接（`Attach`）至当前编辑 Executor 文件对应的 Executor 实例的方式来进行调试：
+
+![Executor 调试](https://github.com/NStal/bladehub-doc-cn/blob/master/user_manual/executor-debugger.png)
+
+
 
 **Executor 实例选单**
 
