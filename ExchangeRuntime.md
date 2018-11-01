@@ -180,19 +180,19 @@ this.runtime.events.emit("balance", {
 
 A1 - `createOrder`：创建单个订单
 
-A2 - cancelOrder：取消单个订单
+A2 - `cancelOrder`：取消单个订单
 
-A3 - createOrders：批量创建订单
+A3 - `createOrders`：批量创建订单
 
-A4 - cancelOrders：批量取消订单
+A4 - `cancelOrders`：批量取消订单
 
-A5 - cancelAll(option: { side?: "buy" | "sell" }, callback: Callback<MyOrder[]>)：默认取消所有订单，传入**side**取消所有买入/卖出订单
+A5 - `cancelAll(option: { side?: "buy" | "sell" }, callback: Callback<MyOrder[]>)`：默认取消所有订单，传入**side**取消所有买入/卖出订单
 
-A6 - setLeverage(option: { leverage: number }, callback: Callback<number>)：设置杠杆，回调返回成功设置杠杆的数值
+A6 - `setLeverage(option: { leverage: number }, callback: Callback<number>)`：设置杠杆，回调返回成功设置杠杆的数值
 
-A7 - appendMargin(option: { amount: number }, callback: Callback<null>)：追加保证金
+A7 - `appendMargin(option: { amount: number }, callback: Callback<null>)`：追加保证金
 
-A8 - closePosition(option: { price?: number }, callback: Callback<MyOrder>)：不传**price**表示以市价单关闭仓位
+A8 - `closePosition(option: { price?: number }, callback: Callback<MyOrder>)`：不传**price**表示以市价单关闭仓位
 
 S  - 交易所本身不支持该api，由其对应api模拟所得。如**createOrders**是由**createOrder**异步模拟的
 
