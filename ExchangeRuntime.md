@@ -176,9 +176,9 @@ this.runtime.events.emit("balance", {
 
 行（api）- api名称
 
-列（ex）- 交易所名称
+列（ex）- 系统支持的交易所名称，接入的交易所至少支持数据展示，如depth、trade等
 
-A1 - createOrder：创建单个订单
+A1 - `createOrder`：创建单个订单
 
 A2 - cancelOrder：取消单个订单
 
