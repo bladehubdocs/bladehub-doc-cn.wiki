@@ -151,6 +151,17 @@ this.runtime.events.emit("balance", {
 })
 ```
 
+### 代理
+
+在runtime环境下设置科学上网：
+```
+// runtime: MarketCoreService.ExchangeRuntime
+// proxy: `socks://${host}:${port}`
+// host: IP地址，如0.0.0.0
+// port: 端口号，如8080
+runtime.setProxy(proxy)
+```
+
 ## API
 ### 各交易所API支持情况表格
 
