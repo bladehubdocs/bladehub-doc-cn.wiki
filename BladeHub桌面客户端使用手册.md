@@ -1,6 +1,6 @@
 # BladeHub 桌面客户端使用手册
 
-## 下载并运行客户端
+## 下载并运行
 下载最新版本客户端： http://bladehub.io/download
 
 ### Windows 绿色版
