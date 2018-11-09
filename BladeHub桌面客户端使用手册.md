@@ -1,5 +1,17 @@
 # BladeHub 桌面客户端使用手册
 
+## 下载并运行客户端
+下载最新版本客户端： http://bladehub.io/download
+
+### Windows 绿色版
+解压 zip 文件，运行 BladeHub.exe
+
+### macOS 
+双击打开 dmg，根据提示安装 BladeHub.app 至系统“应用（Applications） ”目录。运行 BladeHub.app
+
+
+
+
 ## 登录注册
 使用邮箱、用户名注册登录。
 
