@@ -25,7 +25,7 @@
 1. 点击“启动”，启动服务
 ![启动服务](https://github.com/NStal/bladehub-doc-cn/blob/master/desktop-user-manual/start-entry.png)
 
-2. 点击“打开”，服务启动成功后会在浏览器环境中打开 Web 端量化策略平台操作界面。Web 端将自动连接至当前运行的服务对应的 End Point
+2. 点击“打开”，服务启动成功后会在浏览器环境中打开对应服务的操作界面。Web 端将自动连接至当前运行的服务对应的 End Point
 ![打开服务](https://github.com/NStal/bladehub-doc-cn/blob/master/desktop-user-manual/open-entry.png)
 
 3. 出现“无响应”、“异常”状态时，可以点击“重启”来尝试重启服务
