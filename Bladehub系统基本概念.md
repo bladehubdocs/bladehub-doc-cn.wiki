@@ -7,15 +7,15 @@
 * Sp 是交易所，即ServiceProvider。
 * Front是交易对中的Base，比如BTC/USDT中的BTC。
 * Back是交易对中的Quote，比如BTC/USDT中的USDT。
+* TradeContext 我们用来定义数据源以及交易对象的数据结构。
 
+**绝大多数** 数据获取的方法和交易方法需要TradeContext作为参数。
 一个`TradeContext`一般包含以下字段
 * sp //ServiceProvider 即交易所名称
 * front
 * back
 * name // `{{sp}}_{{front}}_{{back}}{{meta}}`
 * meta // 自定义字段，用于合约交易对、期权交易对的注释
-
-我们通过TradeContext来定义数据源以及交易对象。**绝大多数** 数据获取的方法和交易方法需要TradeContext作为参数。
 
 ### ExchangeRuntime
 我们通过ExchangeRuntime来跟交易所进行交互，一般来说初始化一个ExchangeRuntime我们需要一个TradeContext，以及对应的APICredential
