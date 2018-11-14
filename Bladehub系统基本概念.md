@@ -108,7 +108,7 @@ UniversalBalanceList是从sp到`BalanceList`的键值对比如
 * price
 * amount
 * pid        // 本地订单号
-* id         // 远程订单含
+* id         // 远程订单号
 * intentAt   // 创建时间（pending）
 * createdAt  // 创建时间（book）
 * postOnly   // boolean. Maker only 否则取消，不同的平台不一定支持。
