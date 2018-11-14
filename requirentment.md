@@ -46,7 +46,7 @@ this.requirements={
 ,`shots`其返回的数据字段是datas
 那么在策略代码中可以使用`this.requirements.huobiShots.datas`来获得数据
 
-### Requirement
+### Requirement的Type
 * shot // 这一瞬间的shot
 * shots // 最近一段时间的shots
 * aggregation // 最近一瞬间的aggregation
@@ -54,6 +54,7 @@ this.requirements={
 * depth // 当前市场深度
 * runtime // ExchangeRuntime
 * trades // 最近一段时间的成交记录
+
 #### shot
 * 获取当前的买卖单价信息
 * 声明
@@ -91,6 +92,8 @@ width:Time
 //采样宽度
 rate:Time
 //采样频率
+//采样频率和采样宽度为了避免一些错误,我们进行了组合限制,相见本文档的`支持的采样组合`
+//后文中的采样频率和采样宽度一样处理,不再另行描述
 ```
 * 返回数据
 ```javascript
@@ -135,7 +138,7 @@ width
 rate
 //采样频率
 duration
-//时间长度
+//以毫秒为单位的时间长度,不得大于24小时
 ```
 * 返回
 ```javascript
@@ -177,4 +180,77 @@ runtime:{
   getOrders:()=>MyOrder[]    
 //获取所有订单的函数
 }
+```
+
+#### trades
+* 获取最近一段时间的订单信息
+* 声明
+```javascript
+duration:number
+//以毫秒为单位的时间长度,不得大于24小时
+```
+* 返回
+```javascript
+datas:Trades[]
+//Trade的数据结构如下
+{
+//id?: number
+//price: number
+//订单的单价
+//amount: number
+//定价的数量
+//time: number
+//时间戳
+//st: number
+//服务器时间
+}
+```
+
+### 支持的采样组合
+为了避免`采样频率`和`采样宽度`任意组合引起的不可控问题,我们预置了一些组合,用户仅可在这些组合中使用
+```javascript
+{
+    rate: 1,
+    width: 1
+}, {
+    rate: 2,
+    width: 2
+}, {
+    rate: 3,
+    width: 3
+}, {
+    rate: 4,
+    width: 4
+}, {
+    rate: 5,
+    width: 5
+}, {
+    rate: 6,
+    width: 6
+}, {
+    rate: 0,
+    width: 2
+}, {
+    rate: 0,
+    width: 3
+}, {
+    rate: 0,
+    width: 4
+}, {
+    rate: 0,
+    width: 5 
+}, {
+    rate: 0,
+    width: 7 
+}
+//数值和具体时间长度的映射
+0:10秒
+1:1分钟
+2:5分钟
+3:15分钟
+4:30分钟
+5:1小时
+6:6小时
+7:24小时
+8:1周
 ```
