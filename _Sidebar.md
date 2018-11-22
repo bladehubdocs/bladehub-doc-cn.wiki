@@ -4,7 +4,8 @@
 
 #### 2. 开发文档
 1. [系统基本概念](https://github.com/NStal/bladehub-doc-cn/wiki/Bladehub%E7%B3%BB%E7%BB%9F%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5)
-2. [ExchangeRuntime与交易所API](https://github.com/NStal/bladehub-doc-cn/wiki/ExchangeRuntime%E4%B8%8E%E4%BA%A4%E6%98%93%E6%89%80API)
+2. [交易基本概念]（https://github.com/NStal/bladehub-doc-cn/wiki/%E4%BA%A4%E6%98%93%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5）
+3. [ExchangeRuntime与交易所API](https://github.com/NStal/bladehub-doc-cn/wiki/ExchangeRuntime%E4%B8%8E%E4%BA%A4%E6%98%93%E6%89%80API)
 
 #### 3.策略教程
 1. [策略平台界面操作指南](https://github.com/NStal/bladehub-doc-cn/wiki/%E7%AD%96%E7%95%A5%E5%B9%B3%E5%8F%B0%E7%95%8C%E9%9D%A2%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97)
