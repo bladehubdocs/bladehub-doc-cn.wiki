@@ -139,13 +139,15 @@ this.orders.emit("orders", this.orders.orders.slice())
 
 * 更新余额
 ```
+// runtime: MarketCoreService.ExchangeRuntime
 // all, available: MarketCoreService.BalanceList
-this.runtime.balance.sync(all)
-this.runtime.balance.sync(available)
+runtime.balance.sync(all)
+runtime.balance.sync(available)
 ```
 * 发送余额事件
 ```
-this.runtime.events.emit("balance", {
+// runtime: MarketCoreService.ExchangeRuntime
+runtime.events.emit("balance", {
     available,
     all
 })
