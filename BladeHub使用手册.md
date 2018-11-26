@@ -254,7 +254,7 @@ BladeHub 可以通过创建对应类型的 Bucket 来实现量化策略的回测
 
 
 
-更多使用示例可以参考[《BladeHub 示例参考》]()
+策略平台详细操作说明可以参考[《策略平台界面操作指南》](https://github.com/NStal/bladehub-doc-cn/wiki/%E7%AD%96%E7%95%A5%E5%B9%B3%E5%8F%B0%E7%95%8C%E9%9D%A2%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97)
 
 
 
