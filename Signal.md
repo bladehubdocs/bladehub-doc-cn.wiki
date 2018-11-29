@@ -52,14 +52,18 @@ module.export={
 
 #### 调用signal以及获取数据
 * 如何调用
-点击日志栏顶端的`signal`会弹出声明的signal列表
-在该例中,会显示`testOne`,`测试2`两个选项.
+点击日志栏顶端的`signal`会弹出声明的signal列表,在该例中,会显示`testOne`,`测试2`两个选项.
+
 `此处应有图片`
-点击对应的选项会进行调用
-如果该signal的声明是`{}`,则该signal会直接发送`true`,
+
+点击对应的选项会调用该signal
+
+如果该signal的声明结构是`{}`,则该signal会直接发送`true`,
+
 如果该signal声明了`dataDefinition`,则会弹出对应的表单,用户填写完表单后,则会将对应数据发送给策略
 `此处应有表单图片`
+
 * 如何获取该signal发送的数据
-在策略代码中,通过this.consume("用户自定义的key")
-在上面的例子中,我们可以通过this.consume("testOne")获得一个true,
-this.consume("testTwo")则可以获得填写的表单数据
+在策略代码中,通过`this.consume("用户自定义的key")`
+在上面的例子中,我们可以通过`this.consume("testOne")`获得一个true,
+`this.consume("testTwo")`则可以获得填写的表单数据
