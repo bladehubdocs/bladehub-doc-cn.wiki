@@ -1,0 +1,61 @@
+# Signal
+在自动的交易策略中增加手动控制的环节,增加策略的灵活性和突发情况时的处理能力
+## 如何使用
+在策略的`module.export`中,我们需要先进行signal的声明
+```javascript
+module.export={
+    SignalOptionDefinition:{
+        用户自定义的signalKey1:signal的声明结构1,
+        用户自定义的signalKey2:signal的声明结构2
+    }
+}
+```
+* 用户自定义的signalKey不应该重复,且只能是英文开头,不含有特殊字符.
+#### signal的声明结构
+* 最简单的signal声明,可以是一个空的Object.
+我们现在声明一个key为testOne的signal
+```javascript
+module.export={
+    SignalOptionDefinition:{
+        testOne:{},
+    }
+}
+```
+在调用该signal时,系统会发送给策略一个 `true`的数据
+* 复杂的signal声明
+复杂的signal声明,包含有`displayName(选填)`和`dataDefinition`
+* `displayName`为signal下拉列表的显示名称,方便用户调用,如果该项不填写,则signal的下拉列表会使用自定义的`key`进行展示
+* dataDefinition可以声明一个表达供用户在发送在调用signal时填写,使得用户可以给策略发送自定数据结构的表单
+* dataDefinition的声明规则详见OptionDefinition
+现在我们声明一个key为testTwo的signal
+```javascript
+module.export={
+    SignalOptionDefinition:{
+        testOne:{},
+        testTwo:{
+            displayName:"测试2",
+            dataDefinition:{
+                type:"object",                                
+                fields:[{
+                    key:"price",
+                    displayName:"单价",
+                    value:{
+                        type:"string"
+                    }
+                }]
+            },
+        }
+    }
+}
+```
+#### 调用signal以及获取数据
+* 如何调用
+点击日志栏顶端的`signal`会弹出声明的signal列表
+在该例中,会显示`testOne`,`测试2`两个选项.
+点击对应的选项会进行调用
+如果该signal的声明是`{}`,则该signal会直接发送`true`,
+如果该signal声明了`dataDefinition`,则会弹出对应的表单,用户填写完表单后,则会将对应数据发送给策略
+* 如何获取该signal发送的数据
+在策略代码中,通过this.consume("用户自定义的key")
+在上面的例子中,我们可以通过this.consume("testOne")获得一个true,
+this.consume("testTwo")
