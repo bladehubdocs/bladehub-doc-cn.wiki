@@ -50,7 +50,7 @@ module.export={
 ```
 在调用该signal时,会弹出声明的结构对应的表单供用户填写
 
-#### 调用signal以及获取数据
+#### 调用signal
 * 如何调用
 点击日志栏顶端的`signal`会弹出声明的signal列表,在该例中,会显示`testOne`,`测试2`两个选项.
 
@@ -63,7 +63,29 @@ module.export={
 如果该signal声明了`dataDefinition`,则会弹出对应的表单,用户填写完表单后,则会将对应数据发送给策略
 `此处应有表单图片`
 
-* 如何获取该signal发送的数据
+#### 获取signal的数据
+为了应对不同的场景和需求,我们提供了三种数据的获取方法
+1. consume
+2. consumeWhenAvailable
+3. consumeWhenAvailableMergeToLast
+
+* consume
 在策略代码中,通过`this.consume("用户自定义的key")`
 在上面的例子中,我们可以通过`this.consume("testOne")`获得一个true,
 `this.consume("testTwo")`则可以获得填写的表单数据
+```javascript
+    let signalResult=this.consume("testOne")
+    this.log(signalResult)
+```
+
+* consumeWhenAvailable
+consumeWhenAvailable是consume的异步的调用模式,接受两个参数,key以及一个回调函数
+this.consumeWhenAvailable("用户自定义的key",callback)
+```javascript
+    this.consumeWhenAvailable("testOne",(res)=>{
+        this.log(res)
+    })
+```
+*为了避免一些策略代码的混乱,在使用consumeWhenAvailable时,如果数据返回前发生了策略的状态变动,则该回调函数将无法获得返回数据*
+
+* consumeWhenAvailableMergeToLast
