@@ -86,6 +86,9 @@ this.consumeWhenAvailable("用户自定义的key",callback)
         this.log(res)
     })
 ```
-*为了避免一些策略代码的混乱,在使用consumeWhenAvailable时,如果数据返回前发生了策略的状态变动,则该回调函数将无法获得返回数据*
+**为了避免一些策略代码的混乱,在使用consumeWhenAvailable时,如果数据返回前发生了策略的状态变动,则该回调函数将无法获得返回数据**
 
 * consumeWhenAvailableMergeToLast
+consumeWhenAvailableMergeToLast的使用方法和consumeWhenAvailable一样.
+
+当异步调用signal时,未执行的回调函数会在后台形成一个队列,当使用consumeWhenAvailable时,会逐个执行,当使用consumeWhenAvailableMergeToLast时,则会执行队列的最后一个,并且清空队列.
