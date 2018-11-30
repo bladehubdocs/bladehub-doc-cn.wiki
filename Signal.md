@@ -60,8 +60,9 @@ module.export={
 
 如果该signal的声明结构是`{}`,则该signal会直接发送`true`,
 
-如果该signal声明了`dataDefinition`,则会弹出对应的表单,用户填写完表单后,则会将对应数据发送给策略
+如果该signal声明了`dataDefinition`,则会弹出对应的表单,下图则是上文我们声明的`testTwo`所生成的表单
 ![dataDefinition生成的表单](https://github.com/NStal/bladehub-doc-cn/blob/master/Interface_operation/signalDefinitionForm.png)
+用户填写完表单后,则会将对应数据发送给策略
 
 #### 获取signal的数据
 为了应对不同的场景和需求,我们提供了三种数据的获取方法
