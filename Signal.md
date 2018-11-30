@@ -54,14 +54,14 @@ module.export={
 * 如何调用
 点击日志栏顶端的`signal`会弹出声明的signal列表,在该例中,会显示`testOne`,`测试2`两个选项.
 
-`此处应有图片`
+![signal 列表](https://github.com/NStal/bladehub-doc-cn/blob/master/Interface_operation/signalSelectList.png)
 
 点击对应的选项会调用该signal
 
 如果该signal的声明结构是`{}`,则该signal会直接发送`true`,
 
 如果该signal声明了`dataDefinition`,则会弹出对应的表单,用户填写完表单后,则会将对应数据发送给策略
-`此处应有表单图片`
+![dataDefinition生成的表单](https://github.com/NStal/bladehub-doc-cn/blob/master/Interface_operation/signalDefinitionForm.png)
 
 #### 获取signal的数据
 为了应对不同的场景和需求,我们提供了三种数据的获取方法
