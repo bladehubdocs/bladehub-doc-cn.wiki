@@ -3,7 +3,7 @@
 一般包含某一时段内的统计信息，不同的场景下拿到的Aggregation可能会有出入。
 
 ## 数据类型
-Object
+`Object`
 
 ## 字段
 `Aggregation` 目前包含以下字段：
