@@ -1,8 +1,20 @@
 ### API文档
 * [基本概念](https://github.com/NStal/bladehub-doc-cn/wiki/%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5)
-* 交易概念
+* 交易数据
     * [TradeContext](https://github.com/NStal/bladehub-doc-cn/wiki/TradeContext)
-
+    * [Shot](https://github.com/NStal/bladehub-doc-cn/wiki/Shot)
+    * [Aggregation](https://github.com/NStal/bladehub-doc-cn/wiki/Aggregation)
+    * [DepthLevelData](https://github.com/NStal/bladehub-doc-cn/wiki/DepthLevelData)
+    * [MyOrder](https://github.com/NStal/bladehub-doc-cn/wiki/MyOrder)
+    * [BalanceList](https://github.com/NStal/bladehub-doc-cn/wiki/BalanceList)
+    * [UniversalBalanceList](https://github.com/NStal/bladehub-doc-cn/wiki/UniversalBalanceList)
+* 交易所
+    * [ExchangeRuntime](https://github.com/NStal/bladehub-doc-cn/wiki/ExchangeRuntime)
+    * [APICredential](https://github.com/NStal/bladehub-doc-cn/wiki/APICredential)
+* 量化策略
+    * [Bucket](https://github.com/NStal/bladehub-doc-cn/wiki/Bucket)
+    * [Decider](https://github.com/NStal/bladehub-doc-cn/wiki/Decider)
+    * [Executor](https://github.com/NStal/bladehub-doc-cn/wiki/Executor)
 
 ### 策略教程
 
