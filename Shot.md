@@ -8,7 +8,7 @@
 `Shot` 包含以下字段：
 * `buy1` 买一
 * `sell1` 卖一
-* `buyV` 买一的 Volume 
-* `sellV` 卖一的 Volume
+* `buyV` 买一的 volume 
+* `sellV` 卖一的 volume
 * `time` BladeHub 系统内的创建时间
 * `st` 第三方交易所（Service Provider）提供的时间
