@@ -1,7 +1,7 @@
-# 简单MA策略
+# 简单 MA 策略
 
 ## 开始之前
-这篇教程会使用 BladeHub 实现一个简单的 MA （Moving Average）量化交易策略。
+这篇教程会使用 BladeHub 量化策略平台中实现一个简单的 MA （Moving Average）量化交易策略，并在回测系统中运行策略。
 
 ***
 
@@ -18,6 +18,12 @@
 ***
 
 ## 编写策略核心代码
+
+### JavaScript 语言
+在 BladeHub 系统里，量化策略使用 (JavaScript)[https://developer.mozilla.org/en-US/docs/Web/JavaScript] 语言来书写。没有使用过 JS 语言也不用担心，它足够简单，我们可以边实现策略边熟悉一些基本语法。
+
+
+### 
 
 ***
 
