@@ -15,6 +15,8 @@
     * [Bucket](https://github.com/NStal/bladehub-doc-cn/wiki/Bucket)
     * [Decider](https://github.com/NStal/bladehub-doc-cn/wiki/Decider)
     * [Executor](https://github.com/NStal/bladehub-doc-cn/wiki/Executor)
+    * [Requirement](https://github.com/NStal/bladehub-doc-cn/wiki/Requirement)
+
 
 ### 策略教程
 
