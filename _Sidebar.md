@@ -1,7 +1,7 @@
 ### API文档
-* [基本概念](https://github.com/NStal/bladehub-doc-cn/wiki/%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5)
-* 核心数据
+* 基本概念
     * [TradeContext](https://github.com/NStal/bladehub-doc-cn/wiki/TradeContext)
+* 核心数据
     * [Shot](https://github.com/NStal/bladehub-doc-cn/wiki/Shot)
     * [Aggregation](https://github.com/NStal/bladehub-doc-cn/wiki/Aggregation)
     * [DepthLevelData](https://github.com/NStal/bladehub-doc-cn/wiki/DepthLevelData)
