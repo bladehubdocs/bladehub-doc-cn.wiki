@@ -1,5 +1,5 @@
 ### 策略教程
-* [第一个BladeHub量化交易策略](https://github.com/NStal/bladehub-doc-cn/wiki/%E7%AC%AC%E4%B8%80%E4%B8%AABladeHub%E9%87%8F%E5%8C%96%E4%BA%A4%E6%98%93%E7%AD%96%E7%95%A5)
+* [第一个BladeHub量化策略](https://github.com/NStal/bladehub-doc-cn/wiki/%E7%AC%AC%E4%B8%80%E4%B8%AABladeHub%E9%87%8F%E5%8C%96%E7%AD%96%E7%95%A5)
 
 ### API文档
 * 基本概念
