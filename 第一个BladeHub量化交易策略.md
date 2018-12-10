@@ -1,5 +1,6 @@
 # 第一个 BladeHub 量化交易策略
 
+
 ## 开始之前
 这篇教程会使用 BladeHub 量化策略平台来实现一个 SMA （Simple Moving Average，简单移动平均线）量化交易策略，并在 BladeHub 提供的回测系统中尝试运行该策略。
 
@@ -12,8 +13,8 @@
 ***
 
 ## 创建策略文件
-### 进入量化策略平台
-浏览器打开 [量化策略平台](http://terminal.bladehub.io/bucket)，然后选择一个 [连接点]() 来连接至该连接点。 
+### 进入策略平台
+浏览器打开 [策略平台](http://terminal.bladehub.io/bucket)，然后选择一个 [连接点]() 来连接至该连接点。 
 
 ### 创建一个新的策略文件
 在 BladeHub 系统中，策略以 [Executor]() 的方式来定义。编写好的 Executor 可以配合 [Bucket]() 和 [Decider]() 来运行策略。
@@ -180,14 +181,96 @@ atWatch() {
 ```
 
 ### 通过 `OptionDefinition` 实现可视化配置
+前面我们通过代码在定义了策略`Requirement` 需要的 `TradeContext` 参数，这样更换交易所或者交易对时，只能重新修改 Executor 文件。
 
+为此，BladeHub 系统提供了 [OptionDefinition]() ，我们可以通过声明 `OptionDefinition` 来生成可视化的表单。`OptionDefinition` 可以定义一个或者多个不同类型 [Definition]() ，每个 `Definition` 将生成一个相应类型的表单项。
+
+策略初始化之前会显示对应表单，从而通过填写表单的形式将需要用到的数据（比如 `TradeContext`）传递给 Executor。
+
+
+除了 `TradeContext` 之外，我们可以同时配置好每次订单的交易数量 `amount` 以及短/长期均价时段`shortPeriod`、`longPeriod`，以及发起交易订单需要用到的交易所 [APICredential]() ：
+* `OptionDefinition`使用 [object]() 类型来定义整个表单， `fields` 字段里可以定义各个表单项
+* 使用 [tradeContext]() 类型定义 `TradeContext` 
+* 使用 [APICredential]() 类型定义 `APICredential` 
+* 使用 [number]() 类型定义 `amount`、`shortPeriod`、`longPeriod`
+* 将 `setup()` 中的 `context`、`shortTrades.duration`、`longTrades.duration` 的值分别替换为 `this.option.tradeContext`、`this.option.shortPeriod`、`this.option.longPeriod`
+* 使用 `this.option.apiCredential.key` 、`this.option.apiCredential.secret` 定义一个新的 [runtime]() 类型 `Requirement`，命名为`market`
+
+代码示例：
+```
+// ...
+OptionDefinition: {
+    type: "object",
+    fields: [
+        {
+            displayName: "TradeContext",
+            key: "tradeContext",
+            value: {
+                type: "tradeContext"
+            }
+        },
+        {
+            displayName: "APICredential",
+            key: "apiCredential",
+            value: {
+                type: "apiCredential"
+            }
+        },
+        {
+            displayName: "Trade Amount",
+            key: "amount",
+            value: {
+                type: "number"
+            }
+        },
+        {
+            displayName: "Short Period(min)",
+            key: "shortPeriod",
+            value: {
+                type: "number"
+            }
+        },
+        {
+            displayName: "Long Period(min)",
+            key: "longPeriod",
+            value: {
+                type: "number"
+            }
+        },
+    ]
+},
+setup() {
+    let context = this.option.tradeContext
+    this.requirements = {    
+        shortTrades: {
+            type: "trades",
+            context: context,
+            duration: this.option.shortPeriod * 60 * 1000
+        },
+            
+        longTrades: {
+            type: "trades",
+            context: context,
+            duration: this.option.longPeriod * 60 * 1000
+        },
+        market: {
+            type: "runtime",
+            context: context,
+            key: this.option.apiCredential.key,
+            secret: this.option.apiCredential.secret
+        },
+        //...
+    }
+    // ...
+},
+// ...
+```
 
 
 ### 使用 `ExchangeRuntime` 实现订单交易
 在 BladeHub 系统中，我们可以使用  [ExchangeRuntime]() 提供的 API 来实现订单交易。`ExchangeRuntime` 将[各交易所]()参差不齐的 API 进行封装，使[交易 API]() 对调用者透明。
 
-这里我们可以声明一个 [runtime]() 类型的`Requirement` 获取需要的 `ExchangeRuntime`，然后增加一个 `createOrder` 状态来发起订单交易：
-* 添一个新的 `runtime` 类型`Requirement` 到 `this.requirements`，命名为 `market`
+这里我们通过前面声明的`this.requirements.market.runtime` 获取需要的 `ExchangeRuntime`，然后增加一个 `createOrder` 状态来发起订单交易：
 * 增加 `atCreateOrder()` 状态处理方法，接受订单信息作为参数
 * 使用 `this.requirements.market.runtime.createOrder()` 方法并传入订单信息发起交易
 
@@ -233,13 +316,13 @@ atWatch() {
         if (shortAvg >= longAvg && this.shortAvg < this.longAvg) {
             this.setState("createOrder", {
                 price: this.requirements.shot.shot.sell1,
-                amount: this.amount,
+                amount: this.option.amount,
                 marketOnly: true
             })
         } else if (shortAvg <= longAvg && this.shortAvg >this.longAvg) {
             this.setState("createOrder", {
                 price: this.requirements.shot.shot.buy1,
-                amount: -this.amount,
+                amount: -this.option.amount,
                 maketOnly: true
             })
         } else {
@@ -290,9 +373,174 @@ atCreateOrder(stale, info) {
 
 ### 完整实现
 ```
-
+module.exports={
+    isExecutor:true,
+    tickInterval: 1000,
+    initialState: "watch",
+    OptionDefinition: {
+        type: "object",
+        fields: [
+            {
+                displayName: "TradeContext",
+                key: "tradeContext",
+                value: {
+                    type: "tradeContext"
+                }
+            },
+            {
+                displayName: "APICredential",
+                key: "apiCredential",
+                value: {
+                    type: "apiCredential"
+                }
+            },
+            {
+                displayName: "Trade Amount",
+                key: "amount",
+                value: {
+                    type: "number"
+                }
+            },
+            {
+                displayName: "Short Period(min)",
+                key: "shortPeriod",
+                value: {
+                    type: "number"
+                }
+            },
+            {
+                displayName: "Long Period(min)",
+                key: "longPeriod",
+                value: {
+                    type: "number"
+                }
+            },
+        ]
+    },
+    setup() {
+        let context = this.option.tradeContext
+        this.requirements = {
+            shortTrades: {
+                type: "trades",
+                context: context,
+                duration: this.option.shortPeriod * 60 * 1000
+            },
+            
+            longTrades: {
+                type: "trades",
+                context: context,
+                duration: this.option.longPeriod * 60 * 1000
+            },
+            market: {
+                type: "runtime",
+                context: context,
+                key: this.option.apiCredential.key,
+                secret: this.option.apiCredential.secret
+            },
+            shot: {
+                type: "shot",
+                context: context,
+            }
+            
+        }
+    },
+    getAvg(numbers) {
+        let sum = 0
+        for (let i = 0; i<numbers.length; i++) {
+            sum = sum + numbers[i]
+        }
+        return sum/numbers.length
+    },
+    shortAvg: 0,
+    longAvg: 0,
+    atWatch() {
+        this.nextTick(() => {
+            let longTrades =  this.requirements.longTrades
+            let longPrices = longTrades.datas.map((trade)=>{
+                return trade.price
+            })
+            let longAvg = this.getAvg(longPrices)
+            
+            let shortTrades =  this.requirements.shortTrades
+            let shortPrices = shortTrades.datas.map((trade)=>{
+                return trade.price
+            })
+            let shortAvg = this.getAvg(shortPrices)
+                        
+           
+            if (shortAvg >= longAvg && this.data.shortAvg < this.data.longAvg) {
+                this.setState("createOrder", {
+                    price: this.requirements.shot.shot.sell1,
+                    amount: this.option.amount,
+                    marketOnly: true
+                })
+            } else if (shortAvg <= longAvg && this.data.shortAvg >this.data.longAvg) {
+                this.setState("createOrder", {
+                    price: this.requirements.shot.shot.buy1,
+                    amount: -this.option.amount,
+                    maketOnly: true
+                })
+            } else {
+                this.setState("watch")
+            }
+            
+            this.data.shortAvg = shortAvg
+            this.data.longAvg = longAvg
+            
+            
+        }) 
+    },
+    atCreateOrder(stale, info) {
+        let order = this.requirements.market.runtime.createOrder(info)
+        this.log("order", order)
+        this.setState("watch")
+    }
+}
 ```
 ***
 
-## 运行策略
+## 运行策略回测
+### 创建回测 `Bucket`
+* 点击**保存**保存编写好的策略文件
+* 点击右上角**关闭**按钮来关闭**策略管理**，回到 **策略平台首页**
+* 点击**创建Bucket**按钮，填写 Bucket  名称，比如 `sma-backtest-1`
+* 选择 Bucket 类型，这里我们选择回测类型 `BackTest`
+* 选择回测的开始和结束时间
+* 点击**确认**按钮，完成创建
+
+
+### 创建 `Decider`
+* 点击刚刚创建好的 Bucket
+* 点击**添加 Decider**按钮
+* 选择 Decider 类型，这里我们选择会立即执行策略的 `OnceDecider`
+
+
+### 选择并运行 `Executor`
+* 选择好 Decider 后，可以直接继续选择 Executor，这里我们选择刚刚编写好的 `sma`
+* 填写我们在 Executor 的 OptionDefinition 中定义好的表单项
+* 点击**确认按钮**
+
+### 查看运行状态
+* 点击 Bucket 下 Decider 列表中刚刚创建好的 `OnceDecider` 展开详细信息
+* 点击 `sma` 策略下的**编辑**按钮，打开策略管理
+* 点击顶部回测工具栏的**继续**按钮，运行回测
+
+
+### 打印运行日志
+* 我们可以在策略代码中用 [log() 方法]()打印日志信息，比如[完整实现]()中我们在 `atCreateOrder()` 中添加了 `this.log("order", order)` 来打印订单数据 
+* 在代码编辑器右边的[调试工具]()中，我们可以查看打印出来的运行日志
+* 我们也可以自行修改策略文件，在其他地方打印运行信息
+
+
+### 编辑并重启策略
+* 编辑策略文件之后，我们可以点击**保存并重载**按钮来保存策略文件并重启策略
+
+### 查看运行结果
+* 我们可以在代码编辑器右边的[策略调试工具]()中查看运行结果
+* **运行日志**会显示系统和 `log()` 方法打印出来的日志结果
+* **订单**会显示策略运行中创建的交易订单列表
+
+### 查看回测结果
+* 关闭策略管理后，我们可以在 Decider 列表项中查看 Decider 和 Executor（即当前的`sma`策略）的交易信息，如：订单数量、平均价格、实现盈亏等
+* 回到策略平台首页，我们可以在 Bucket 列表项中查看整个回测 Bucket 运行的统计信息，如：订单数量统计、订单状态统计、盈亏统计等
 
