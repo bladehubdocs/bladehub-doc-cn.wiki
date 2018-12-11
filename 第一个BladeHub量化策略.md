@@ -1,4 +1,4 @@
-# 第一个 BladeHub 量化策略
+# 第一个 BladeHub 量化交易策略
 
 
 ## 开始之前
@@ -10,12 +10,45 @@
 
 实际在 [BladeHub]() 系统中编写和运行我们的第一个 BladeHub 量化交易策略。
 
+
+<!-- TOC -->
+
+1. [创建策略文件](#创建策略文件)
+    1. [进入策略平台](#进入策略平台)
+    2. [创建一个新的策略文件](#创建一个新的策略文件)
+    3. [使用 JavaScript 语言](#使用-javascript-语言)
+    4. [使用状态机](#使用状态机)
+2. [编写策略代码](#编写策略代码)
+    1. [SMA 策略交易方法](#sma-策略交易方法)
+    2. [Executor 文件基本结构](#executor-文件基本结构)
+    3. [在 `setup()` 方法中声明 `TradeContext`](#在-setup-方法中声明-tradecontext)
+    4. [通过 `Requirement` 获取数据](#通过-requirement-获取数据)
+    5. [在 `nextTick()` 方法中计算平均价格](#在-nexttick-方法中计算平均价格)
+    6. [通过 `OptionDefinition` 实现可视化配置](#通过-optiondefinition-实现可视化配置)
+    7. [使用 `ExchangeRuntime` 实现订单交易](#使用-exchangeruntime-实现订单交易)
+    8. [使用 `setState()` 方法触发 `createOrder`](#使用-setstate-方法触发-createorder)
+    9. [完整实现](#完整实现)
+3. [运行策略回测](#运行策略回测)
+    1. [创建回测 `Bucket`](#创建回测-bucket)
+    2. [创建 `Decider`](#创建-decider)
+    3. [选择并运行 `Executor`](#选择并运行-executor)
+    4. [查看运行状态](#查看运行状态)
+    5. [打印运行日志](#打印运行日志)
+    6. [编辑并重启策略](#编辑并重启策略)
+    7. [查看运行结果](#查看运行结果)
+    8. [查看回测结果](#查看回测结果)
+
+<!-- /TOC -->
+
 ***
 
+<a id="markdown-创建策略文件" name="创建策略文件"></a>
 ## 创建策略文件
+<a id="markdown-进入策略平台" name="进入策略平台"></a>
 ### 进入策略平台
 浏览器打开 [策略平台](http://terminal.bladehub.io/bucket)，然后选择一个 [连接点]() 来连接至该连接点。 
 
+<a id="markdown-创建一个新的策略文件" name="创建一个新的策略文件"></a>
 ### 创建一个新的策略文件
 在 BladeHub 系统中，策略以 [Executor]() 的方式来定义。编写好的 Executor 可以配合 [Bucket]() 和 [Decider]() 来运行策略。
 
@@ -23,15 +56,19 @@
 
 文件创建成功后，会自动在策略代码编辑器中打开。
 
+<a id="markdown-使用-javascript-语言" name="使用-javascript-语言"></a>
 ### 使用 JavaScript 语言
 在 BladeHub 系统中，量化策略使用  [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) 语言来书写。没有使用过 JS 语言也不用担心，它足够简单，我们可以边实现策略边熟悉一些基本语法。
 
+<a id="markdown-使用状态机" name="使用状态机"></a>
 ### 使用状态机
 Executor 使用[状态机]()的方式来维护运行状态，我们可以通过实际代码逐步了解状态机的使用方式。
 
 ***
 
+<a id="markdown-编写策略代码" name="编写策略代码"></a>
 ## 编写策略代码
+<a id="markdown-sma-策略交易方法" name="sma-策略交易方法"></a>
 ### SMA 策略交易方法
 运用 SMA 可以有不同的交易方法，这里我们实现最简单的一种：
 1. 构建两条价格均线，我们分别称为短期均线和长期均线
@@ -39,6 +76,7 @@ Executor 使用[状态机]()的方式来维护运行状态，我们可以通过�
 
 下面我们开始编写策略代码。
 
+<a id="markdown-executor-文件基本结构" name="executor-文件基本结构"></a>
 ### Executor 文件基本结构
 [Executor]() 通常包含：
 * `isExecutor` 指明为 Executor 文件，值为 `true`
@@ -64,6 +102,7 @@ module.export = {
 ```
 
 
+<a id="markdown-在-setup-方法中声明-tradecontext" name="在-setup-方法中声明-tradecontext"></a>
 ### 在 `setup()` 方法中声明 `TradeContext`
 [TradeContext]()  用于数据源和交易对象，通常作为获取系统数据的方法的参数。Executor 的 [setup() 方法]() 用于定义策略的初始化操作
 
@@ -86,6 +125,7 @@ setup() {
 * 交易所为 `huobi`
 * 交易对为 `btc/usdt`
 
+<a id="markdown-通过-requirement-获取数据" name="通过-requirement-获取数据"></a>
 ### 通过 `Requirement` 获取数据
 在 BladeHub 系统中，我们可以通过 [Requirement]() 来获取系统提供的各种系统数据。这里我们获取 [trades]()（最近时段的交易订单）数据，用于后续计算平均价格。
 
@@ -121,6 +161,7 @@ setup() {
 
 ```
 
+<a id="markdown-在-nexttick-方法中计算平均价格" name="在-nexttick-方法中计算平均价格"></a>
 ### 在 `nextTick()` 方法中计算平均价格
 为了计算每个 `tick` 的平均价格`longPrices` 和 `shortPrices`，我们需要用到：
 * `atWatch()` [状态]() 处理方法，在 `watch` 状态时执行
@@ -180,6 +221,7 @@ atWatch() {
 // ...
 ```
 
+<a id="markdown-通过-optiondefinition-实现可视化配置" name="通过-optiondefinition-实现可视化配置"></a>
 ### 通过 `OptionDefinition` 实现可视化配置
 前面我们通过代码在定义了策略`Requirement` 需要的 `TradeContext` 参数，这样更换交易所或者交易对时，只能重新修改 Executor 文件。
 
@@ -267,6 +309,7 @@ setup() {
 ```
 
 
+<a id="markdown-使用-exchangeruntime-实现订单交易" name="使用-exchangeruntime-实现订单交易"></a>
 ### 使用 `ExchangeRuntime` 实现订单交易
 在 BladeHub 系统中，我们可以使用  [ExchangeRuntime]() 提供的 API 来实现订单交易。`ExchangeRuntime` 将[各交易所]()参差不齐的 API 进行封装，使[交易 API]() 对调用者透明。
 
@@ -299,6 +342,7 @@ atCreateOrder(stale, info) {
 *状态处理方法参数的说明*
 状态处理方法的第一个参数为 [stale]()，这里我们使用第二个参数 `info` 来传递订单信息。
 
+<a id="markdown-使用-setstate-方法触发-createorder" name="使用-setstate-方法触发-createorder"></a>
 ### 使用 `setState()` 方法触发 `createOrder`
 
 现在我们可以在 `atWatch()` 中判断均价触发 `createOrder` 来发起交易，或者继续 `watch`：
@@ -371,6 +415,7 @@ atCreateOrder(stale, info) {
 ```
 
 
+<a id="markdown-完整实现" name="完整实现"></a>
 ### 完整实现
 ```
 module.exports={
@@ -499,7 +544,9 @@ module.exports={
 ```
 ***
 
+<a id="markdown-运行策略回测" name="运行策略回测"></a>
 ## 运行策略回测
+<a id="markdown-创建回测-bucket" name="创建回测-bucket"></a>
 ### 创建回测 `Bucket`
 * 点击**保存**保存编写好的策略文件
 * 点击右上角**关闭**按钮来关闭**策略管理**，回到 **策略平台首页**
@@ -509,37 +556,44 @@ module.exports={
 * 点击**确认**按钮，完成创建
 
 
+<a id="markdown-创建-decider" name="创建-decider"></a>
 ### 创建 `Decider`
 * 点击刚刚创建好的 Bucket
 * 点击**添加 Decider**按钮
 * 选择 Decider 类型，这里我们选择会立即执行策略的 `OnceDecider`
 
 
+<a id="markdown-选择并运行-executor" name="选择并运行-executor"></a>
 ### 选择并运行 `Executor`
 * 选择好 Decider 后，可以直接继续选择 Executor，这里我们选择刚刚编写好的 `sma`
 * 填写我们在 Executor 的 OptionDefinition 中定义好的表单项
 * 点击**确认按钮**
 
+<a id="markdown-查看运行状态" name="查看运行状态"></a>
 ### 查看运行状态
 * 点击 Bucket 下 Decider 列表中刚刚创建好的 `OnceDecider` 展开详细信息
 * 点击 `sma` 策略下的**编辑**按钮，打开策略管理
 * 点击顶部回测工具栏的**继续**按钮，运行回测
 
 
+<a id="markdown-打印运行日志" name="打印运行日志"></a>
 ### 打印运行日志
 * 我们可以在策略代码中用 [log() 方法]()打印日志信息，比如[完整实现]()中我们在 `atCreateOrder()` 中添加了 `this.log("order", order)` 来打印订单数据 
 * 在代码编辑器右边的[调试工具]()中，我们可以查看打印出来的运行日志
 * 我们也可以自行修改策略文件，在其他地方打印运行信息
 
 
+<a id="markdown-编辑并重启策略" name="编辑并重启策略"></a>
 ### 编辑并重启策略
 * 编辑策略文件之后，我们可以点击**保存并重载**按钮来保存策略文件并重启策略
 
+<a id="markdown-查看运行结果" name="查看运行结果"></a>
 ### 查看运行结果
 * 我们可以在代码编辑器右边的[策略调试工具]()中查看运行结果
 * **运行日志**会显示系统和 `log()` 方法打印出来的日志结果
 * **订单**会显示策略运行中创建的交易订单列表
 
+<a id="markdown-查看回测结果" name="查看回测结果"></a>
 ### 查看回测结果
 * 关闭策略管理后，我们可以在 Decider 列表项中查看 Decider 和 Executor（即当前的`sma`策略）的交易信息，如：订单数量、平均价格、实现盈亏等
 * 回到策略平台首页，我们可以在 Bucket 列表项中查看整个回测 Bucket 运行的统计信息，如：订单数量统计、订单状态统计、盈亏统计等
