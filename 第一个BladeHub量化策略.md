@@ -20,7 +20,7 @@
     3. [使用 JavaScript 语言](#使用-javascript-语言)
     4. [使用状态机](#使用状态机)
 2. [编写策略代码](#编写策略代码)
-  1. [SMA 策略交易方法](#sma-策略交易方法)
+    1. [SMA 策略交易方法](#sma-策略交易方法)
     2. [Executor 文件基本结构](#executor-文件基本结构)
     3. [在 `setup()` 方法中声明 `TradeContext`](#在-setup-方法中声明-tradecontext)
     4. [通过 `Requirement` 获取数据](#通过-requirement-获取数据)
