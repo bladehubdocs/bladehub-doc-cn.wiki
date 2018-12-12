@@ -1,43 +1,45 @@
 # 第一个 BladeHub 量化交易策略
 
 
+<a id="markdown-开始之前" name="开始之前"></a>
 ## 开始之前
 这篇教程会使用 BladeHub 量化策略平台来实现一个 SMA （Simple Moving Average，简单移动平均线）量化交易策略，并在 BladeHub 提供的回测系统中尝试运行该策略。
 
 我们可以同时参考：
-* [BladeHub 使用手册]()
-* [BladeHub 基本概念]()
+* [BladeHub 使用手册](User-Guide)
+* [BladeHub 基本概念](Concepts)
 
-实际在 [BladeHub]() 系统中编写和运行我们的第一个 BladeHub 量化交易策略。
+实际在 [BladeHub系统]() 中编写和运行我们的第一个 BladeHub 量化交易策略。
 
-这篇教程将包含：
+这篇策略教程将包含：
 
 <!-- TOC -->
 
-1. [创建策略文件](#创建策略文件)
-    1. [进入策略平台](#进入策略平台)
-    2. [创建一个新的策略文件](#创建一个新的策略文件)
-    3. [使用 JavaScript 语言](#使用-javascript-语言)
-    4. [使用状态机](#使用状态机)
-2. [编写策略代码](#编写策略代码)
-    1. [SMA 策略交易方法](#sma-策略交易方法)
-    2. [Executor 文件基本结构](#executor-文件基本结构)
-    3. [在 `setup()` 方法中声明 `TradeContext`](#在-setup-方法中声明-tradecontext)
-    4. [通过 `Requirement` 获取数据](#通过-requirement-获取数据)
-    5. [在 `nextTick()` 方法中计算平均价格](#在-nexttick-方法中计算平均价格)
-    6. [通过 `OptionDefinition` 实现可视化配置](#通过-optiondefinition-实现可视化配置)
-    7. [使用 `ExchangeRuntime` 实现订单交易](#使用-exchangeruntime-实现订单交易)
-    8. [使用 `setState()` 方法触发 `createOrder`](#使用-setstate-方法触发-createorder)
-    9. [完整实现](#完整实现)
-3. [运行策略回测](#运行策略回测)
-    1. [创建回测 `Bucket`](#创建回测-bucket)
-    2. [创建 `Decider`](#创建-decider)
-    3. [选择并运行 `Executor`](#选择并运行-executor)
-    4. [查看运行状态](#查看运行状态)
-    5. [打印运行日志](#打印运行日志)
-    6. [编辑并重启策略](#编辑并重启策略)
-    7. [查看运行结果](#查看运行结果)
-    8. [查看回测结果](#查看回测结果)
+- [开始之前](#开始之前)
+- [创建策略文件](#创建策略文件)
+    - [进入策略平台](#进入策略平台)
+    - [创建一个新的策略文件](#创建一个新的策略文件)
+    - [使用 JavaScript 语言](#使用-javascript-语言)
+    - [使用状态机](#使用状态机)
+- [编写策略代码](#编写策略代码)
+    - [SMA 策略交易方法](#sma-策略交易方法)
+    - [Executor 文件基本结构](#executor-文件基本结构)
+    - [在 `setup()` 方法中声明 `TradeContext`](#在-setup-方法中声明-tradecontext)
+    - [通过 `Requirement` 获取数据](#通过-requirement-获取数据)
+    - [在 `nextTick()` 方法中计算平均价格](#在-nexttick-方法中计算平均价格)
+    - [通过 `OptionDefinition` 实现可视化配置](#通过-optiondefinition-实现可视化配置)
+    - [使用 `ExchangeRuntime` 实现订单交易](#使用-exchangeruntime-实现订单交易)
+    - [使用 `setState()` 方法触发 `createOrder`](#使用-setstate-方法触发-createorder)
+    - [完整实现](#完整实现)
+- [运行策略回测](#运行策略回测)
+    - [创建回测 `Bucket`](#创建回测-bucket)
+    - [创建 `Decider`](#创建-decider)
+    - [选择并运行 `Executor`](#选择并运行-executor)
+    - [查看运行状态](#查看运行状态)
+    - [打印运行日志](#打印运行日志)
+    - [编辑并重启策略](#编辑并重启策略)
+    - [查看运行结果](#查看运行结果)
+    - [查看回测结果](#查看回测结果)
 
 <!-- /TOC -->
 

@@ -45,9 +45,9 @@
 服务器创建时间（服务器确认创建成功，订单状态为 `book`）
 
 ### `postOnly`
-可选字段。
+可选字段
 
-`Boolean`类型。
+`Boolean`类型
 
 `postOnly: true` 表示只挂单（maker），否则取消该订单。
 
@@ -55,11 +55,11 @@
 
 
 ### `market`
-可选字段。
+可选字段
 
-`Boolean`类型。
+`Boolean`类型
 
-`market: true` 表示市价单（market order）。默认为限价单（limit order）。
+`market: true` 表示市价单（market order）。默认为限价单（limit order）
 
 ### `state`
 订单状态
