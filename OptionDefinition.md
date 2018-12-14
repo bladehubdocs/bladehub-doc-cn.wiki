@@ -105,7 +105,7 @@ module.exports = {
 ### `String` 类型
 字符串
 
-包含字段：
+**字段**：
 * `type`
     * 类型
 
@@ -150,7 +150,7 @@ fields: [
 
 整数或者小数
 
-字段：
+**字段**：
 * `type`
     * 类型
 
@@ -192,7 +192,7 @@ fields: [
 ### `Int` 类型
 整数
 
-字段：
+**字段**：
 * `type`
     * 类型
 
@@ -224,7 +224,7 @@ fields: [
 ### `Checkbox` 类型
 布尔数据
 
-字段：
+**字段**：
 * `type`
     * 类型
 
@@ -238,7 +238,7 @@ fields: [
     * `Boolean` 类型
 
 
-返回值：
+**返回值**：
 
 * `Boolean` 类型
 
@@ -263,7 +263,7 @@ fields: [
 ### `Datetime` 类型
 日期时间数据
 
-字段：
+**字段**：
 * `type`
 类型
 
@@ -285,7 +285,7 @@ fields: [
 
     * `readonly: true` 显示为只读，不可修改
 
-返回值：
+**返回值**：
 
 * `Number` 类型
 
@@ -311,7 +311,7 @@ fields: [
 ### `Duration` 类型
 时间间隔数据
 
-字段：
+**字段**：
 * `type`
     * 类型
 
@@ -333,7 +333,7 @@ fields: [
 
     * `readonly: true` 显示为只读，不可修改
 
-返回值：
+**返回值**：
 
 * `Number` 类型
 
@@ -360,7 +360,7 @@ fields: [
 ### `Password` 类型
 密码数据
 
-字段：
+**字段**：
 * `type`
     * 类型
 
@@ -392,13 +392,13 @@ fields: [
 
 选择已有或者创建 APICredential
 
-字段：
+**字段**：
 * `type`
     * 类型
 
     * `type: "apiCredential"`
 
-返回值：
+**返回值**：
 * [[APICredential]] 数据
 
 代码示例：
@@ -421,13 +421,13 @@ fields: [
 
 选择 TradeContext
 
-字段：
+**字段**：
 * `type`
     * 类型
 
     * `type: "tradeContext"`
 
-返回值：
+**返回值**：
 * [[TradeContext]] 数据
 
 代码示例：
