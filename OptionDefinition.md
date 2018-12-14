@@ -1,5 +1,6 @@
 # OptionDefinition
 
+目录
 <!-- TOC -->
 
 - [OptionDefinition 的作用](#optiondefinition-的作用)
@@ -22,6 +23,8 @@
 
 <!-- /TOC -->
 
+***
+
 <a id="markdown-optiondefinition-的作用" name="optiondefinition-的作用"></a>
 ## OptionDefinition 的作用
 `OptionDefinition` 是 BladeHub 定义的一套构建用户界面的数据格式，可以方便生成表单界面用于输入数据。
@@ -38,17 +41,17 @@
 <a id="markdown-optiondefinition-字段" name="optiondefinition-字段"></a>
 ### `OptionDefinition` 字段
 * `type`
-类型
+    * 类型
 
-`type: "object"`，即 `OptionDefinition`自身的类型定义为 `object`
+    * `type: "object"`，即 `OptionDefinition`自身的类型定义为 `object`
 
 
 * `fields` 
-子项
+    * 子项
 
-`Array` 类型
+    * `Array` 类型
 
-用于定义不同类型的子项
+    * 用于定义不同类型的子项
 
 
 代码示例：
@@ -73,22 +76,22 @@ module.exports = {
 <a id="markdown-fields-子项的字段" name="fields-子项的字段"></a>
 ### `fields` 子项的字段
 * `key`
-键
+    * 键
 
 
-即子项在代码中的名称。代码中通过 `key` 字段来获取子项对应的数据，通常使用[驼峰](https://en.wikipedia.org/wiki/Camel_case)格式的英文名称，且同一个 `OptionDefinition` 中 `key` 取值应该唯一
+    * 即子项在代码中的名称。代码中通过 `key` 字段来获取子项对应的数据，通常使用[驼峰](https://en.wikipedia.org/wiki/Camel_case)格式的英文名称，且同一个 `OptionDefinition` 中 `key` 取值应该唯一
 
 * `value`
-值
+    * 值
 
-子项的具体定义。不同类型的子项对应的 `value` 取值参考[子项支持的类型](#fields-子项支持的类型)
+    * 子项的具体定义。不同类型的子项对应的 `value` 取值参考[子项支持的类型](#fields-子项支持的类型)
 
 
 * `displayName`
-显示名称
+    * 显示名称
 
 
-子项在界面上显示的名称，可以使用中文字符
+    * 子项在界面上显示的名称，可以使用中文字符
 
 
 
@@ -104,24 +107,24 @@ module.exports = {
 
 包含字段：
 * `type`
-类型
+    * 类型
 
-`type: "string"`
+    * `type: "string"`
 
 * `default`
-默认值
+    * 默认值
 
-可选字段
+    * 可选字段
 
 
 * `readonly`
-只读
+    * 只读
 
-`Boolean` 类型
+    * `Boolean` 类型
 
-可选字段
+    * 可选字段
 
-`readonly: true` 显示为只读，不可修改
+    * `readonly: true` 显示为只读，不可修改
 
 
 代码示例：
@@ -149,24 +152,24 @@ fields: [
 
 字段：
 * `type`
-类型
+    * 类型
 
-`type: "number"`
+    * `type: "number"`
 
 * `default`
-默认值
+    * 默认值
 
-可选字段
+    * 可选字段
 
 
 * `readonly`
-只读
+    * 只读
 
-`Boolean` 类型
+    * `Boolean` 类型
 
-可选字段
+    * 可选字段
 
-`readonly: true` 显示为只读，不可修改
+    * `readonly: true` 显示为只读，不可修改
 
 
 代码示例：
@@ -191,14 +194,14 @@ fields: [
 
 字段：
 * `type`
-类型
+    * 类型
 
-`type: "int"`
+    * `type: "int"`
 
 * `default`
-默认值
+    * 默认值
 
-可选字段
+    * 可选字段
 
 
 代码示例：
@@ -223,21 +226,21 @@ fields: [
 
 字段：
 * `type`
-类型
+    * 类型
 
-`type: "checkbox"`
+    * `type: "checkbox"`
 
 * `default`
-默认值
+    * 默认值
 
-可选字段
+    * 可选字段
 
-接受 `Boolean` 值，即 `ture` 或 `false`
+    * `Boolean` 类型
 
 
 返回值：
 
-`Boolean` 类型
+* `Boolean` 类型
 
 
 代码示例：
@@ -267,26 +270,26 @@ fields: [
 `type: "datetime"`
 
 * `default`
-默认值
+    * 默认值
 
-可选字段
+    * 可选字段
 
-接受 `Number` 值，[Unix timestamp 毫秒数]()
+    * 接受 `Number` 值，[Unix timestamp 毫秒数]()
 
 返回值：
 
-`Number` 类型
+* `Number` 类型
 
-[Unix timestamp 毫秒数]()
+* [Unix timestamp 毫秒数]()
 
 * `readonly`
-只读
+    * 只读
 
-`Boolean` 类型
+    * `Boolean` 类型
 
-可选字段
+    * 可选字段
 
-`readonly: true` 显示为只读，不可修改
+    * `readonly: true` 显示为只读，不可修改
 
 
 代码示例：
@@ -310,22 +313,22 @@ fields: [
 
 字段：
 * `type`
-类型
+    * 类型
 
-`type: "duration"`
+    * `type: "duration"`
 
 * `default`
-默认值
+    * 默认值
 
-可选字段
+    * 可选字段
 
-接受 `Number` 值，[毫秒数]()
+    * 接受 `Number` 值，[毫秒数]()
 
 返回值：
 
-`Number` 类型
+* `Number` 类型
 
-[毫秒数]()
+* [毫秒数]()
 
 * `readonly`
 只读
@@ -359,14 +362,14 @@ fields: [
 
 字段：
 * `type`
-类型
+    * 类型
 
-`type: "password"`
+    * `type: "password"`
 
 * `default`
-默认值
+    * 默认值
 
-可选字段
+    * 可选字段
 
 
 代码示例：
@@ -387,16 +390,16 @@ fields: [
 ### `APICredential` 类型
 [[APICredential]] 数据
 
-选择或者创建 APICredential
+选择已有或者创建 APICredential
 
 字段：
 * `type`
-类型
+    * 类型
 
-`type: "apiCredential"`
+    * `type: "apiCredential"`
 
 返回值：
-[[APICredential]] 数据
+    * [[APICredential]] 数据
 
 代码示例：
 ```
@@ -420,12 +423,12 @@ fields: [
 
 字段：
 * `type`
-类型
+    * 类型
 
-`type: "tradeContext"`
+    * `type: "tradeContext"`
 
 返回值：
-[[TradeContext]] 数据
+    * [[TradeContext]] 数据
 
 代码示例：
 ```
