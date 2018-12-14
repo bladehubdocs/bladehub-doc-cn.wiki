@@ -322,7 +322,7 @@ fields: [
 
     * 可选字段
 
-    * 接受 `Number` 值，[毫秒数]()
+    * 接受 `Number` 值，[毫秒数](Concepts#时间表示)
 
 * `readonly`
     * 只读
@@ -337,7 +337,7 @@ fields: [
 
 * `Number` 类型
 
-* [毫秒数]()
+* [毫秒数](Concepts#时间表示)
 
 
 代码示例：
@@ -399,7 +399,7 @@ fields: [
     * `type: "apiCredential"`
 
 返回值：
-    * [[APICredential]] 数据
+* [[APICredential]] 数据
 
 代码示例：
 ```
@@ -428,7 +428,7 @@ fields: [
     * `type: "tradeContext"`
 
 返回值：
-    * [[TradeContext]] 数据
+* [[TradeContext]] 数据
 
 代码示例：
 ```
