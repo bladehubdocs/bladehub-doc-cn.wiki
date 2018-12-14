@@ -23,7 +23,6 @@
     * [[UniversalBalanceList]]
 * 量化策略
     * [Bucket/Decider/Executor](Bucket-Decider-Executor)
-    * [[Decider]]
     * [[Executor]]
     * [[Requirement]]
     * [[OptionDefinition]]
