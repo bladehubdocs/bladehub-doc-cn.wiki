@@ -24,7 +24,7 @@
 - [编写策略代码](#编写策略代码)
     - [SMA 策略交易方法](#sma-策略交易方法)
     - [Executor 文件基本结构](#executor-文件基本结构)
-    - [在 `setup()` 方法中声明 `TradeContext`](#在-setup-方法中声明-tradecontext)
+    - [在 `setup()` 方法中定义 `TradeContext`](#在-setup-方法中定义-tradecontext)
     - [通过 `Requirement` 获取数据](#通过-requirement-获取数据)
     - [在 `nextTick()` 方法中计算平均价格](#在-nexttick-方法中计算平均价格)
     - [通过 `OptionDefinition` 实现可视化配置](#通过-optiondefinition-实现可视化配置)
@@ -105,11 +105,11 @@ module.export = {
 ```
 
 
-<a id="markdown-在-setup-方法中声明-tradecontext" name="在-setup-方法中声明-tradecontext"></a>
-### 在 `setup()` 方法中声明 `TradeContext`
+<a id="markdown-在-setup-方法中定义-tradecontext" name="在-setup-方法中定义-tradecontext"></a>
+### 在 `setup()` 方法中定义 `TradeContext`
 [TradeContext]()  用于数据源和交易对象，通常作为获取系统数据的方法的参数。Executor 的 [setup() 方法]() 用于定义策略的初始化操作
 
-我们先在 Executor 的 `setup()` 方法里声明一个 `TradeContext`：
+我们先在 Executor 的 `setup()` 方法里定义一个 `TradeContext`：
 ```
 // ...
 setup() {
@@ -132,7 +132,7 @@ setup() {
 ### 通过 `Requirement` 获取数据
 在 BladeHub 系统中，我们可以通过 [Requirement]() 来获取系统提供的各种系统数据。这里我们获取 [trades]()（最近时段的交易订单）数据，用于后续计算平均价格。
 
-`Requirement` 需要用到之前声明的 `TradeContext`。同时我们为长期均线、短期均线分别定义两个 `Requirement`，分别为 `longTrades` 和 `shortTrades`。通过设置不同的 `duration` （时段）来获取不同时段内的交易订单，这里我们分别设置为 30 分钟和10 分钟。 
+`Requirement` 需要用到之前定义的 `TradeContext`。同时我们为长期均线、短期均线分别定义两个 `Requirement`，分别为 `longTrades` 和 `shortTrades`。通过设置不同的 `duration` （时段）来获取不同时段内的交易订单，这里我们分别设置为 30 分钟和10 分钟。 
 
 代码示例：
 ```
@@ -228,7 +228,7 @@ atWatch() {
 ### 通过 `OptionDefinition` 实现可视化配置
 前面我们通过代码在定义了策略`Requirement` 需要的 `TradeContext` 参数，这样更换交易所或者交易对时，只能重新修改 Executor 文件。
 
-为此，BladeHub 系统提供了 [OptionDefinition]() ，我们可以通过声明 `OptionDefinition` 来生成可视化的表单。`OptionDefinition` 可以定义一个或者多个不同类型 [Definition]() ，每个 `Definition` 将生成一个相应类型的表单项。
+为此，BladeHub 系统提供了 [OptionDefinition]() ，我们可以通过定义 `OptionDefinition` 来生成可视化的表单。`OptionDefinition` 可以定义一个或者多个不同类型 [Definition]() ，每个 `Definition` 将生成一个相应类型的表单项。
 
 策略初始化之前会显示对应表单，从而通过填写表单的形式将需要用到的数据（比如 `TradeContext`）传递给 Executor。
 
@@ -316,7 +316,7 @@ setup() {
 ### 使用 `ExchangeRuntime` 实现订单交易
 在 BladeHub 系统中，我们可以使用  [ExchangeRuntime]() 提供的 API 来实现订单交易。`ExchangeRuntime` 将[各交易所]()参差不齐的 API 进行封装，使[交易 API]() 对调用者透明。
 
-这里我们通过前面声明的`this.requirements.market.runtime` 获取需要的 `ExchangeRuntime`，然后增加一个 `createOrder` 状态来发起订单交易：
+这里我们通过前面定义的`this.requirements.market.runtime` 获取需要的 `ExchangeRuntime`，然后增加一个 `createOrder` 状态来发起订单交易：
 * 增加 `atCreateOrder()` 状态处理方法，接受订单信息作为参数
 * 使用 `this.requirements.market.runtime.createOrder()` 方法并传入订单信息发起交易
 

@@ -1,7 +1,7 @@
 # Bucket/Decider/Executor
 
-## 三者的用途和关系
-总的来说，我们可以往 Bucket 添加一个或若干个 Decider，Decider会根据自己的参数，主动的或者被动的添加一个或多个 Executor，由 Executor 具体执行对应的策略。Bucket/Decider/Executor 的抽象是为了应对所有可能的策略类型而设计的通用模型。不同的策略可能侧重的不一样，但从逻辑上来说我们可以肯定他们是包含关系，即 Bucket 拥有多个 Decider，每个 Decider 拥有多个 Executor。
+## 三者的作用和关系
+总的来说，我们可以往 Bucket 添加一个或若干个 Decider，Decider 会根据自己的参数，主动的或者被动的添加一个或多个 Executor，由 Executor 具体执行对应的策略。Bucket/Decider/Executor 的抽象是为了应对所有可能的策略类型而设计的通用模型。不同的策略可能侧重的不一样，但从逻辑上来说我们可以肯定他们是包含关系，即 Bucket 拥有多个 Decider，每个 Decider 拥有多个 Executor。
 
 Bucket是一个用来归档和计量的单元组, 即存放 Decider/Executor 的容器。被放在一个 Bucket 中的策略会被一 Bucket 为单位进行统计。我们可以组合不同的 Bucket 来观察不同策略组的结果，而不用人工的去把几个不同的策略加和。
 
