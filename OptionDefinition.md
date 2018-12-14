@@ -274,13 +274,7 @@ fields: [
 
     * 可选字段
 
-    * 接受 `Number` 值，[Unix timestamp 毫秒数]()
-
-返回值：
-
-* `Number` 类型
-
-* [Unix timestamp 毫秒数]()
+    * 接受 `Number` 值，[Unix timestamp 毫秒数](Concepts#时间表示)
 
 * `readonly`
     * 只读
@@ -290,6 +284,12 @@ fields: [
     * 可选字段
 
     * `readonly: true` 显示为只读，不可修改
+
+返回值：
+
+* `Number` 类型
+
+* [Unix timestamp 毫秒数](Concepts#时间表示)
 
 
 代码示例：
@@ -324,20 +324,20 @@ fields: [
 
     * 接受 `Number` 值，[毫秒数]()
 
+* `readonly`
+    * 只读
+
+    * `Boolean` 类型
+
+    * 可选字段
+
+    * `readonly: true` 显示为只读，不可修改
+
 返回值：
 
 * `Number` 类型
 
 * [毫秒数]()
-
-* `readonly`
-只读
-
-`Boolean` 类型
-
-可选字段
-
-`readonly: true` 显示为只读，不可修改
 
 
 代码示例：
