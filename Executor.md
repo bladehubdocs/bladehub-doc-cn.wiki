@@ -63,7 +63,7 @@ Executor 包含以下属性和方法：
     * 指明为 Executor 文件，值为 `true`
 * `initialState` 属性
     * 初始[状态](#状态机)
-    * 值为状态名称，使用[驼峰](https://en.wikipedia.org/wiki/Camel_case))命名
+    * 值为状态名称，使用[驼峰](https://en.wikipedia.org/wiki/Camel_case)格式命名
     * 比如可以将初始状态设置为`"watch"`（监听）状态
 * `tickInterval` 属性
     * 两个 [[Tick]] 之间的时间间隔，默认为`1000`（毫秒）
