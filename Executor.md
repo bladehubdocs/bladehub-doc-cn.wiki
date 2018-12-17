@@ -129,26 +129,27 @@ BladeHub 系统里的状态机比通常所说的 [FSM](https://en.wikipedia.org/
 * `watch` 状态下总是在下一个 tick 跳转到 `log` 状态，并将当前时间作为参数传给 `atLog()`
 * `log` 状态下将接收到参数作为日志打印出来（`this.log`），然后回到 `state` 状态
 
-代码示例
+代码示例：
 
 ```
-    // ...
-    atWatch() {
-        this.nextTick(() => {
-            this.setState("log", Date.now())
-        })
-    }
-    atLog(time) {
-        this.log(time)
-        this.setState("watch")
-    }
-    // ...
+// ...
+atWatch() {
+    this.nextTick(() => {
+        this.setState("log", Date.now())
+    })
+}
+atLog(time) {
+    this.log(time)
+    this.setState("watch")
+}
+// ...
+
 ```
 
 
 #### 状态机的好处
 
-状态机为策略的编写和调试带来了以下好处：
+状态机为策略的编写和调试带来了很多好处：
 
 * 随时暂停、启动策略
 * 更新代码后重启，可以从中断状态处恢复运行，保存原来的状态和数据
