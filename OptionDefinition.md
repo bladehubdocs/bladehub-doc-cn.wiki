@@ -482,7 +482,7 @@ module.exports = {
 
 <a id="markdown-获取数据" name="获取数据"></a>
 ### 获取数据
-我们可以使用 `this.option[key]` 来获取对应 `key` 子项的数据，数据来自于用户通过该子项生成的表单项输入的内容。
+我们可以使用 `this.option[$key]` 来获取对应 `key` 子项的数据，数据来自于用户通过该子项生成的表单项输入的内容。
 
 这里我们尝试使用 `TradeContext` 和 `APICredential` 数据，来定义一个 [runtime](Requirement#runtime) 类型的 `Requirement`。
 

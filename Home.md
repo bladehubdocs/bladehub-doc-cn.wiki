@@ -25,11 +25,16 @@
 * 量化策略
     * [Bucket/Decider/Executor 概述](Bucket-Decider-Executor)
     * [[Executor]]
+    * [[Tick]]
     * [[Requirement]]
     * [[OptionDefinition]]
     * [[Signal]]
 
+
+
 ### 使用手册
 * [使用手册](User-Guide)
 * [客户端使用手册](Desktop-User-Guide)
+
+
 

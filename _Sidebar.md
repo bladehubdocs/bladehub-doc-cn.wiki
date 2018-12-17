@@ -25,6 +25,7 @@
 * 量化策略
     * [Bucket/Decider/Executor 概述](Bucket-Decider-Executor)
     * [[Executor]]
+    * [[Tick]]
     * [[Requirement]]
     * [[OptionDefinition]]
     * [[Signal]]

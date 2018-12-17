@@ -1,10 +1,34 @@
+# ExchangeRuntime
 
+目录
+<!-- TOC -->
+
+- [概念](#概念)
+    - [TradeContext](#tradecontext)
+    - [OrderManager](#ordermanager)
+    - [BalanceManager](#balancemanager)
+- [交易](#交易)
+    - [createOrder](#createorder)
+    - [createOrders](#createorders)
+    - [cancelOrder](#cancelorder)
+    - [cancelOrders](#cancelorders)
+    - [orders&balance](#ordersbalance)
+    - [代理](#代理)
+- [API](#api)
+    - [各交易所API支持情况表格](#各交易所api支持情况表格)
+
+<!-- /TOC -->
+
+
+<a id="markdown-概念" name="概念"></a>
 ## 概念
 ExchangeRuntime使将系统能够与各大交易所进行实时交互，我们通过ExchangeRuntime将交易所层次不齐的API统一起来以实现内部一致的功能。其主要功能是对接交易所API进行实时交易并获取用户交易相关数据，如订单数据和当前用户余额等。每个交易所都有各自的ExchangeRuntime通过基类实现统一的接口，下面就ExchangeRuntime相关概念进行简单的说明。
 
+<a id="markdown-tradecontext" name="tradecontext"></a>
 ### TradeContext
 TradeContext是一个交易上下文，包含交易所名称(*sp*)、Base货币(*front*)、Quote货币(*back*)等信息。
 
+<a id="markdown-ordermanager" name="ordermanager"></a>
 ### OrderManager
 OrderManager用于管理用户订单，这里的用户订单是已经将交易所内部订单数据转化为系统订单数据[MyOrder](https://github.com/NStal/bladehub-doc-cn/wiki/Bladehub%E7%B3%BB%E7%BB%9F%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5#myorder)。
 ExchangeRuntime会在每次订单发生变化时(不管是通过API造成的订单变化还是远程推送来的订单)都会对订单进行及时更新并发出事件。
@@ -13,6 +37,7 @@ ExchangeRuntime会在每次订单发生变化时(不管是通过API造成的订�
 public orders: OrderManager = new OrderManager()
 ```
 
+<a id="markdown-balancemanager" name="balancemanager"></a>
 ### BalanceManager
 与OrderManager类似，BalanceManager负责管理用户虚拟货币余额数据，包括可用余额和全部余额。这里需要注意的是，由于各交易所币种名称可能各不相同，系统用户币种会与交易所显示币种名称会有所不同。我们在内部维护了一个所有币种的列表和币种映射列表，如bitfinex的usd对应系统的usdt。
 * 属性
@@ -23,7 +48,9 @@ balance: BalanceManager = new BalanceManager()
 usableBalance: BalanceManager = new BalanceManager()
 ```
 
+<a id="markdown-交易" name="交易"></a>
 ## 交易
+<a id="markdown-createorder" name="createorder"></a>
 ### createOrder
 ```
 createOrder(option: {
@@ -56,6 +83,7 @@ let order = runtime.createOrder({
 // do something
 })
 ```
+<a id="markdown-createorders" name="createorders"></a>
 ### createOrders
 ```
 createOrders(options: {
@@ -86,6 +114,7 @@ let orders = runtime.createOrders([{
 })
 ```
 
+<a id="markdown-cancelorder" name="cancelorder"></a>
 ### cancelOrder
 ```
 cancelOrder(option: {
@@ -103,6 +132,7 @@ let order = runtime.cancelOrder({
 })
 ```
 
+<a id="markdown-cancelorders" name="cancelorders"></a>
 ### cancelOrders
 ```
 // return: MarketCoreService.MyOrder[]
@@ -124,7 +154,8 @@ let orders = runtime.cancelOrders([{
 })
 ```
 
-### orders & balance
+<a id="markdown-ordersbalance" name="ordersbalance"></a>
+### orders&balance
 系统通过websocket订阅用户orders和balance数据或者轮询调用API的方式实时更新用户订单列表和余额数据。
 * 更新订单
 ```
@@ -153,6 +184,7 @@ runtime.events.emit("balance", {
 })
 ```
 
+<a id="markdown-代理" name="代理"></a>
 ### 代理
 
 在runtime环境下设置科学上网：
@@ -164,7 +196,9 @@ runtime.events.emit("balance", {
 runtime.setProxy(proxy)
 ```
 
+<a id="markdown-api" name="api"></a>
 ## API
+<a id="markdown-各交易所api支持情况表格" name="各交易所api支持情况表格"></a>
 ### 各交易所API支持情况表格
 
 |      ex/api     | A1 | A2 | A3 | A4 | A5 | A6 | A7 | A8 |

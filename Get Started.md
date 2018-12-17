@@ -36,7 +36,7 @@
     - [创建 `Decider`](#创建-decider)
     - [选择并运行 `Executor`](#选择并运行-executor)
     - [查看运行状态](#查看运行状态)
-    - [打印运行日志](#打印运行日志)
+    - [打印运行日志调试策略](#打印运行日志调试策略)
     - [编辑并重启策略](#编辑并重启策略)
     - [查看运行结果](#查看运行结果)
     - [查看回测结果](#查看回测结果)
@@ -61,7 +61,7 @@
 
 <a id="markdown-使用-javascript-语言" name="使用-javascript-语言"></a>
 ### 使用 JavaScript 语言
-在 BladeHub 系统中，量化策略使用  [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) 语言来书写。没有使用过 JS 语言也不用担心，它足够简单，我们可以边实现策略边熟悉一些基本语法。
+在 BladeHub 系统中，量化策略使用  [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) 语言来编写。没有使用过 JS 语言也不用担心，它足够简单，我们可以边实现策略边熟悉一些基本语法。
 
 <a id="markdown-使用状态机" name="使用状态机"></a>
 ### 使用状态机
@@ -81,17 +81,17 @@ Executor 使用[状态机]()的方式来维护运行状态，我们可以通过�
 
 <a id="markdown-executor-文件基本结构" name="executor-文件基本结构"></a>
 ### Executor 文件基本结构
-[Executor]() 通常包含：
+[[Executor]] 通常包含：
 * `isExecutor` 指明为 Executor 文件，值为 `true`
-* `initialState` 初始[状态]() ，通常定义为 `watch` （监听）状态
-* `tickInterval` 两个 [tick]() 之间的时间间隔，默认为`1000`（毫秒）
+* `initialState` 初始状态 ，这里我们定义为 `"watch"` （监听）状态
+* `tickInterval` 两个 [tick](Tick) 之间的时间间隔，默认为`1000`（毫秒）
 * `setup()` 初始化方法
-* `atSomeState()` 状态处理方法，比如可以定义 `atWatch()` 方法来处理 `watch` 状态
+* `atSomeState()` 状态处理方法，比如可以通过添加 `atWatch()` 方法来定义 `watch` 状态，和该状态下的策略行为
 
 
 代码示例：
 ```
-module.export = {
+module.exports = {
     isExecutor: true,
     initialState: "watch",
     tickInterval: 1000,
@@ -579,8 +579,8 @@ module.exports={
 * 点击顶部回测工具栏的**继续**按钮，运行回测
 
 
-<a id="markdown-打印运行日志" name="打印运行日志"></a>
-### 打印运行日志
+<a id="markdown-打印运行日志调试策略" name="打印运行日志调试策略"></a>
+### 打印运行日志调试策略
 * 我们可以在策略代码中用 [log() 方法]()打印日志信息，比如[完整实现]()中我们在 `atCreateOrder()` 中添加了 `this.log("order", order)` 来打印订单数据 
 * 在代码编辑器右边的[调试工具]()中，我们可以查看打印出来的运行日志
 * 我们也可以自行修改策略文件，在其他地方打印运行信息
