@@ -1,15 +1,16 @@
 ### 策略教程
-* [策略入门](https://github.com/NStal/bladehub-doc-cn/wiki/Get-Started)
+* [策略入门](Get-Started)
 
 ### API文档
 * 基本概念
-    * [Front/Back](https://github.com/NStal/bladehub-doc-cn/wiki/Concepts#frontback)
-    * [TradeContext](https://github.com/NStal/bladehub-doc-cn/wiki/TradeContext)
-    * [Buy/Sell](https://github.com/NStal/bladehub-doc-cn/wiki/Concepts#buysell)
-    * [Price/Amount/Volume](https://github.com/NStal/bladehub-doc-cn/wiki/Concepts#priceamountvolume)
-    * [PNL](https://github.com/NStal/bladehub-doc-cn/wiki/Concepts#pnl)
-    * [正负数表示](https://github.com/NStal/bladehub-doc-cn/wiki/Concepts#%E6%AD%A3%E8%B4%9F%E6%95%B0%E8%A1%A8%E7%A4%BA)
-    * [时间表示](https://github.com/NStal/bladehub-doc-cn/wiki/Concepts#%E6%97%B6%E9%97%B4%E8%A1%A8%E7%A4%BA)
+    * [Sp](Concepts#sp)
+    * [Front/Back](Concepts#frontback)
+    * [TradeContext](Concepts#tradecontext)
+    * [Buy/Sell](Concepts#buysell)
+    * [Price/Amount/Volume](Concepts#priceamountvolume)
+    * [PNL](Concepts#pnl)
+    * [正负数表示](Concepts#正负数表示)
+    * [时间表示](Concepts#时间表示)
 * 交易所
     * [[ExchangeRuntime]]
     * [[APICredential]]
@@ -31,8 +32,8 @@
 
 
 ### 使用帮助
-* [使用手册](https://github.com/NStal/bladehub-doc-cn/wiki/User-Guide)
-* [客户端使用手册](https://github.com/NStal/bladehub-doc-cn/wiki/Desktop-User-Guide)
+* [使用手册](User-Guide)
+* [客户端使用手册](Desktop-User-Guide)
 
 
 

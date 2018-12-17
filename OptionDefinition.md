@@ -5,7 +5,7 @@
 
 - [OptionDefinition 的作用](#optiondefinition-的作用)
 - [OptionDefinition 的结构](#optiondefinition-的结构)
-    - [`OptionDefinition` 字段](#optiondefinition-字段)
+    - [`OptionDefinition` 的字段](#optiondefinition-的字段)
     - [`fields` 子项的字段](#fields-子项的字段)
 - [`fields` 子项支持的类型](#fields-子项支持的类型)
     - [`String` 类型](#string-类型)
@@ -38,8 +38,8 @@
 `OptionDefinition` 自身的类型为 `object`，通过 `fields` 字段（数组类型），可以通过每个数组元素定义不同子类型的数据，系统会根据定义的数据类型构建对应的用户输入界面。
 
 
-<a id="markdown-optiondefinition-字段" name="optiondefinition-字段"></a>
-### `OptionDefinition` 字段
+<a id="markdown-optiondefinition-的字段" name="optiondefinition-的字段"></a>
+### `OptionDefinition` 的字段
 * `type`
     * 类型
 

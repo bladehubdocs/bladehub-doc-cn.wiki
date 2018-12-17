@@ -5,7 +5,7 @@
 `Array`
 
 ## 字段
-`DepthLevelData`数据表示为 `[{price}, {amount}...]`。目前确定包含的字段有：
+`DepthLevelData`数据通过数组来表示： `[{price}, {amount}...]`。目前确定包含的字段有：
 * `price` 价格
 * `amount` 数量
 
