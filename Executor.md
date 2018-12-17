@@ -15,6 +15,13 @@
         - [`this.setState()`](#thissetstate)
         - [`atSomeState()`](#atsomestate)
         - [实现一个简单的状态机](#实现一个简单的状态机)
+        - [状态机的好处](#状态机的好处)
+- [Executor 运行状态](#executor-运行状态)
+    - [`panic`状态](#panic状态)
+    - [`halt` 状态](#halt-状态)
+- [设置代理](#设置代理)
+    - [在 ExchangeRuntime 环境下单独设置代理，](#在-exchangeruntime-环境下单独设置代理)
+    - [在 Executor 环境下设置全局代理](#在-executor-环境下设置全局代理)
 
 <!-- /TOC -->
 
@@ -128,23 +135,28 @@ BladeHub 系统里的状态机比通常所说的 [FSM](https://en.wikipedia.org/
 * `watch` 状态下总是在下一个 tick 跳转到 `log` 状态，并将当前时间作为参数传给 `atLog()`
 * `log` 状态下将接收到参数作为日志打印出来（`this.log`），然后回到 `state` 状态
 
+
+
 代码示例：
-
-```
-// ...
-atWatch() {
-    this.nextTick(() => {
-        this.setState("log", Date.now())
-    })
+```
+module.exports = {
+    isExecutor: true,
+    initialState: "watch",
+    tickInterval: 1000,
+    atWatch() {
+        this.nextTick(() => {
+            this.setState("log", Date.now())
+        })
+    }
+    atLog(time) {
+        this.log(time)
+        this.setState("watch")
+    }
 }
-atLog(time) {
-    this.log(time)
-    this.setState("watch")
-}
-
 ```
 
 
+<a id="markdown-状态机的好处" name="状态机的好处"></a>
 #### 状态机的好处
 
 状态机为策略的编写和调试带来了很多好处：
@@ -156,8 +168,10 @@ atLog(time) {
 
 ***
 
+<a id="markdown-executor-运行状态" name="executor-运行状态"></a>
 ## Executor 运行状态
 
+<a id="markdown-panic状态" name="panic状态"></a>
 ### `panic`状态
 异常状态。
 
@@ -166,6 +180,7 @@ atLog(time) {
 可以在策略平台进行重置状态（Recover）操作，将策略恢复至指定状态来重新运行策略。
 
 
+<a id="markdown-halt-状态" name="halt-状态"></a>
 ### `halt` 状态
 暂停状态。
 
@@ -174,12 +189,15 @@ atLog(time) {
 
 ***
 
+<a id="markdown-设置代理" name="设置代理"></a>
 ## 设置代理
 
 设置自定义代理运行 Executor，有以下两种方式：
 
+<a id="markdown-在-exchangeruntime-环境下单独设置代理" name="在-exchangeruntime-环境下单独设置代理"></a>
 ### 在 ExchangeRuntime 环境下单独设置代理，
 具体设置参考 [ExchangeRuntime 代理](ExchangeRuntime#代理)
 
+<a id="markdown-在-executor-环境下设置全局代理" name="在-executor-环境下设置全局代理"></a>
 ### 在 Executor 环境下设置全局代理
 暂不支持
