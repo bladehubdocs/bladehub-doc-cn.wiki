@@ -79,7 +79,6 @@ module.exports = {
     setup() {
     }
     atWatch() {
-        
     }
 }
 ```
@@ -142,7 +141,6 @@ atLog(time) {
     this.log(time)
     this.setState("watch")
 }
-// ...
 
 ```
 
