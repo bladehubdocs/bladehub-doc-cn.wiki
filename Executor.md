@@ -130,6 +130,7 @@ BladeHub 系统里的状态机比通常所说的 [FSM](https://en.wikipedia.org/
 * `log` 状态下将接收到参数作为日志打印出来（`this.log`），然后回到 `state` 状态
 
 代码示例
+
 ```
     // ...
     atWatch() {
@@ -141,10 +142,11 @@ BladeHub 系统里的状态机比通常所说的 [FSM](https://en.wikipedia.org/
         this.log(time)
         this.setState("watch")
     }
+    // ...
 ```
 
 
-### 状态机的好处
+#### 状态机的好处
 
 状态机为策略的编写和调试带来了以下好处：
 
