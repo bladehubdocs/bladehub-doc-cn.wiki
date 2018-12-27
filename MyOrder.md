@@ -44,6 +44,19 @@
 ### `createAt`
 服务器创建时间（服务器确认创建成功，订单状态为 `book`）
 
+### `updatedAt`
+订单更新服务器时间
+
+### `serverCreatedAt`
+订单由远程交易所创建时间（非服务器时间）
+
+### `serverUpdatedAt`
+订单由远程交易所更新时间（非服务器时间）
+
+### `requestCanceling`
+订单将要执行系统API取消订单操作，若取消失败，该字段恢复为false
+
+
 ### `postOnly`
 可选字段
 
@@ -72,3 +85,27 @@
 * `error` 订单出现错误，并且完全没有成交迹象
 * `partial` 订单部分成交
 * `canceled` 订单因为某种明确的原因被取消。取消原因符合用户期待（比如：postOnly 取消、用户主动取消操作）
+
+### `situation`
+`Enum`类型，表示当前订单在`cancel`、`error`状态下的文字补充说明。
+
+`situation`包含以下枚举值：
+* `Cancel` = "Cancel order initiative"  订单由系统调用API主动取消
+* `CancelPassive` = "Cancel order passive"  订单由远程交易所被动取消
+* `CancelPostOnly` = "Cancel order by postOnly"  订单由于是postOnly类型被自动取消
+* `ErrorLimitExceed` = "Limit exceed error"  超出该交易所API调用限制错误
+* `ErrorNotEnoughBalance` = "Balance not enough error"  由于该交易所余额不足导致创建订单失败
+* `ErrorBanned` = "Banned error"  由于违规操作或操作频繁导致IP或账户被禁，如`bitmex`交易所
+* `ErrorForbidden` = "Forbidden error"  由于请求过于频繁导致IP被屏蔽，如`okex`交易所
+* `ErrorNetword` = "Network error"  网络错误，如`socket hang up`
+* `ErrorInvalidParameter` = "Invalid parameter error"  参数错误，由系统判断
+* `ErrorInvalidVolume` = "Invalid order price or amount or volume"  下单价格、数量、金额错误，由交易所给出
+* `ErrorInvalidSignature` = "Invalid signature error"  API签名错误，可能由用户API密钥或系统签名代码错误导致
+* `ErrorUnknown` = "Unknown error"  未知错误
+* `ErrorNotSupport` = "Action not supported"  不支持该操作
+
+### `reason`
+当前订单在`cancel`、`error`状态下的原因，以交易所为准，否则由系统给出
+
+### `fee`
+订单手续费
