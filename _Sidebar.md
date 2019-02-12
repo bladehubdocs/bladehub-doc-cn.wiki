@@ -1,3 +1,7 @@
+### 使用手册
+* [使用手册](User-Guide)
+* [客户端使用手册](Desktop-User-Guide)
+
 ### 策略教程
 * [策略入门](Get-Started)
 
@@ -29,12 +33,5 @@
     * [[Requirement]]
     * [[OptionDefinition]]
     * [[Signal]]
-
-
-
-### 使用手册
-* [使用手册](User-Guide)
-* [客户端使用手册](Desktop-User-Guide)
-
 
 
