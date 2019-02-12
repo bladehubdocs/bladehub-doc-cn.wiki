@@ -419,7 +419,7 @@ atCreateOrder(stale, info) {
 
 
 <a id="markdown-完整实现" name="完整实现"></a>
-### 完整实现
+### [完整实现](https://github.com/bladehubdocs/bladehub-doc-cn/blob/master/strategies/sma.executor.js)
 ```
 module.exports={
     isExecutor:true,
