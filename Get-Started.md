@@ -343,7 +343,7 @@ atCreateOrder(stale, info) {
 ```
 
 *状态处理方法参数的说明*
-状态处理方法的第一个参数为 [stale]()，这里我们使用第二个参数 `info` 来传递订单信息。
+状态处理方法的第一个参数为 `stale`，这里我们使用第二个参数 `info` 来传递订单信息。
 
 <a id="markdown-使用-setstate-方法触发-createorder" name="使用-setstate-方法触发-createorder"></a>
 ### 使用 `setState()` 方法触发 `createOrder`
