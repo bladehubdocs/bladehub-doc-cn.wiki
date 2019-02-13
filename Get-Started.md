@@ -52,7 +52,7 @@
 
 <a id="markdown-创建一个新的策略文件" name="创建一个新的策略文件"></a>
 ### 创建一个新的策略文件
-在 BladeHub 系统中，策略以 [Executor]() 的方式来定义。编写好的 Executor 可以配合 [Bucket]() 和 [Decider]() 来运行策略。
+在 BladeHub 系统中，策略以 [Executor]() 的方式来定义。编写好的 Executor 可以配合 [Bucket]()来运行策略。
 
 点击**打开策略管理**，从文件树创建一个新的策略文件。输入策略名称，比如 `sma`，系统会创建对应的 `sma.executor.js` 文件。
 
