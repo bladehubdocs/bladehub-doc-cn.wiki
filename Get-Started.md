@@ -33,7 +33,6 @@
     - [完整实现](#完整实现)
 - [运行策略回测](#运行策略回测)
     - [创建回测 `Bucket`](#创建回测-bucket)
-    - [创建 `Decider`](#创建-decider)
     - [选择并运行 `Executor`](#选择并运行-executor)
     - [查看运行状态](#查看运行状态)
     - [打印运行日志调试策略](#打印运行日志调试策略)
@@ -435,22 +434,16 @@ atCreateOrder(stale, info) {
 * 点击**确认**按钮，完成创建
 
 
-<a id="markdown-创建-decider" name="创建-decider"></a>
-### 创建 `Decider`
-* 点击刚刚创建好的 Bucket
-* 点击**添加 Decider**按钮
-* 选择 Decider 类型，这里我们选择会立即执行策略的 `OnceDecider`
-
-
 <a id="markdown-选择并运行-executor" name="选择并运行-executor"></a>
 ### 选择并运行 `Executor`
-* 选择好 Decider 后，可以直接继续选择 Executor，这里我们选择刚刚编写好的 `sma`
+* 点击刚刚创建好的 Bucket
+* 点击**添加Executor**按钮，这里我们选择刚刚编写好的 `sma`
 * 填写我们在 Executor 的 OptionDefinition 中定义好的表单项
 * 点击**确认按钮**
 
 <a id="markdown-查看运行状态" name="查看运行状态"></a>
 ### 查看运行状态
-* 点击 Bucket 下 Decider 列表中刚刚创建好的 `OnceDecider` 展开详细信息
+* 点击 Bucket 展开详细信息
 * 点击 `sma` 策略下的**编辑**按钮，打开策略管理
 * 点击顶部回测工具栏的**继续**按钮，运行回测
 
@@ -474,6 +467,6 @@ atCreateOrder(stale, info) {
 
 <a id="markdown-查看回测结果" name="查看回测结果"></a>
 ### 查看回测结果
-* 关闭策略管理后，我们可以在 Decider 列表项中查看 Decider 和 Executor（即当前的`sma`策略）的交易信息，如：订单数量、平均价格、实现盈亏等
+* 关闭策略管理后，我们可以在列表项中查看Executor（即当前的`sma`策略）的交易信息，如：订单数量、平均价格、实现盈亏等
 * 回到策略平台首页，我们可以在 Bucket 列表项中查看整个回测 Bucket 运行的统计信息，如：订单数量统计、订单状态统计、盈亏统计等
 
