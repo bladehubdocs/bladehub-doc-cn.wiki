@@ -300,9 +300,14 @@ setup() {
         market: {
             type: "runtime",
             context: context,
-            key: this.option.apiCredential.key,
-            secret: this.option.apiCredential.secret
-        },
+            credential: {
+                sp: "bitmex",
+                meta: {
+                    key: this.option.targetCredential.key,
+                    secret: this.option.targetCredential.secret        
+                }
+            }        
+        }
         //...
     }
     // ...
