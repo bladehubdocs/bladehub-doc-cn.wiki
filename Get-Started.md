@@ -374,7 +374,7 @@ atWatch() {
             this.setState("createOrder", {
                 price: this.requirements.shot.shot.buy1,
                 amount: -this.option.amount,
-                maketOnly: true
+                marketOnly: true
             })
         } else {
             this.setState("watch")
