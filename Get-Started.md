@@ -264,7 +264,7 @@ OptionDefinition: {
         },
         {
             displayName: "APICredential",
-            key: "apiCredential",
+            key: "targetCredential",
             value: {
                 type: "apiCredential"
             }
@@ -337,8 +337,7 @@ setup() {
         market: {
             type: "runtime",
             context: context,
-            key: this.option.targetCredential.key,
-            secret: this.option.targetCredential.secret
+            credential: this.option.targetCredential
         },
     }
     // ...
