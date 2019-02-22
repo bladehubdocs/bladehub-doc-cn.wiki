@@ -86,7 +86,7 @@ Executor 使用 **状态机** 的方式来维护运行状态，我们可以通�
 
 * `isExecutor` 指明为 **Executor** 文件，值为 `true`
 * `initialState` 初始状态 ，这里我们定义为 `"watch"` （监听）状态
-* `tickInterval` 两个 **tick** 之间的时间间隔，默认为`1000`（毫秒）
+* `tickInterval` 两个 [[Tick]] 之间的时间间隔，默认为`1000`（毫秒）
 * `setup()` 初始化方法
 * `atSomeState()` 状态处理方法，比如可以通过添加 `atWatch()` 方法来定义 `watch` 状态，和该状态下的策略行为
 
@@ -133,7 +133,7 @@ setup() {
 
 <a id="markdown-通过-requirement-获取数据" name="通过-requirement-获取数据"></a>
 ### 通过 `Requirement` 获取数据
-在 BladeHub 系统中，我们可以通过 **Requirement** 来获取系统提供的各种系统数据。这里我们获取 **trades**（最近时段的交易订单）数据，用于后续计算平均价格。
+在 BladeHub 系统中，我们可以通过 [[Requirement]] 来获取系统提供的各种系统数据。这里我们获取 **trades**（最近时段的交易订单）数据，用于后续计算平均价格。
 
 `Requirement` 需要用到之前定义的 `TradeContext`。同时我们为长期均线、短期均线分别定义两个 `Requirement`，分别为 `longTrades` 和 `shortTrades`。通过设置不同的 `duration` （时段）来获取不同时段内的交易订单，这里我们分别设置为 30 分钟和10 分钟。 
 
@@ -234,12 +234,12 @@ atWatch() {
 ### 通过 `OptionDefinition` 实现可视化配置
 前面我们通过代码在定义了策略`Requirement` 需要的 `TradeContext` 参数，这样更换交易所或者交易对时，只能重新修改 Executor 文件。
 
-为此，BladeHub 系统提供了 `OptionDefinition` ，我们可以通过定义 `OptionDefinition` 来生成可视化的表单。`OptionDefinition` 可以定义一个或者多个不同类型 **Definition** ，每个 **Definition** 将生成一个相应类型的表单项。
+为此，BladeHub 系统提供了 [[OptionDefinition]] ，我们可以通过定义 `OptionDefinition` 来生成可视化的表单。`OptionDefinition` 可以定义一个或者多个不同类型 **Definition** ，每个 **Definition** 将生成一个相应类型的表单项。
 
 策略初始化之前会显示对应表单，从而通过填写表单的形式将需要用到的数据（比如 `TradeContext`）传递给 Executor。
 
 
-除了 `TradeContext` 之外，我们可以同时配置好每次订单的交易数量 `amount` 以及短/长期均价时段`shortPeriod`、`longPeriod`，以及发起交易订单需要用到的交易所 **APICredential** ：
+除了 `TradeContext` 之外，我们可以同时配置好每次订单的交易数量 `amount` 以及短/长期均价时段`shortPeriod`、`longPeriod`，以及发起交易订单需要用到的交易所 [[APICredential]] ：
 
 * `OptionDefinition`使用 `object ` 类型来定义整个表单， `fields` 字段里可以定义各个表单项
 * 使用 `tradeContext` 类型定义 `TradeContext` 
@@ -321,7 +321,7 @@ setup() {
 
 <a id="markdown-使用-exchangeruntime-实现订单交易" name="使用-exchangeruntime-实现订单交易"></a>
 ### 使用 `ExchangeRuntime` 实现订单交易
-在 BladeHub 系统中，我们可以使用 `ExchangeRuntime` 提供的 API 来实现订单交易。`ExchangeRuntime` 将各交易所参差不齐的 API 进行封装，使**交易 API** 对调用者透明。
+在 BladeHub 系统中，我们可以使用 [[ExchangeRuntime]] 提供的 API 来实现订单交易。`ExchangeRuntime` 将各交易所参差不齐的 API 进行封装，使**交易 API** 对调用者透明。
 
 这里我们通过前面定义的`this.requirements.market.runtime` 获取需要的 `ExchangeRuntime`，然后增加一个 `createOrder` 状态来发起订单交易：
 * 增加 `atCreateOrder()` 状态处理方法，接受订单信息作为参数
