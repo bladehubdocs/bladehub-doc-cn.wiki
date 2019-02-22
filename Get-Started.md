@@ -435,25 +435,25 @@ atCreateOrder(stale, info) {
 <a id="markdown-运行策略回测" name="运行策略回测"></a>
 ## 运行策略回测
 <a id="markdown-创建回测-bucket" name="创建回测-bucket"></a>
-### 创建回测 `Bucket`
+### 创建回测 **Bucket**
 * 点击**保存**保存编写好的策略文件
 * 点击右上角**关闭**按钮来关闭**策略管理**，回到 **策略平台首页**
 * 点击**创建Bucket**按钮，填写 Bucket  名称，比如 `sma-backtest-1`
-* 选择 Bucket 类型，这里我们选择回测类型 `BackTest`
+* 选择 **Bucket** 类型，这里我们选择回测类型 `BackTest`
 * 选择回测的开始和结束时间
 * 点击**确认**按钮，完成创建
 
 
 <a id="markdown-选择并运行-executor" name="选择并运行-executor"></a>
-### 选择并运行 `Executor`
-* 点击刚刚创建好的 Bucket
+### 选择并运行 **Executor**
+* 点击刚刚创建好的 **Bucket**
 * 点击**添加Executor**按钮，这里我们选择刚刚编写好的 `sma`
-* 填写我们在 Executor 的 OptionDefinition 中定义好的表单项
+* 填写我们在 **Executor** 的 **OptionDefinition** 中定义好的表单项
 * 点击**确认按钮**
 
 <a id="markdown-查看运行状态" name="查看运行状态"></a>
 ### 查看运行状态
-* 点击 Bucket 展开详细信息
+* 点击 **Bucket** 展开详细信息
 * 点击 `sma` 策略下的**编辑**按钮，打开策略管理
 * 点击顶部回测工具栏的**继续**按钮，运行回测
 
