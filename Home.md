@@ -5,6 +5,7 @@
 ### 策略教程
 * [策略入门](Get-Started)
 * [三角套利策略-入门篇](Triangular-Arbitrage)
+* [三角套利策略-进阶篇](Triangular-Arbitrage-Advance)
 
 ### API文档
 * [基本概念](Concepts)
