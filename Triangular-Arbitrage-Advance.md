@@ -30,7 +30,7 @@
 
 `initialState` **executor**状态机的初始状态
 
-`feeRate` 交易手续费率（由于需要三个交易所，这里我们手续费率提高为 `0.002`）
+`feeRate` 交易手续费率
 
 `OptionDefinition` 为策略所需的外部参数表单（该类型定义参考 [type.d.ts](https://github.com/bladehubdocs/bladehub-doc-cn/blob/master/type.d.ts#L966) 文件）。该策略中，需要三个交易所的三种不同交易对，并形成封闭的三个交易币种**base**、**quote**和**middle**， 如 `bitfinex-ETHBTC` 、 `okex-ETHUSDT` 、 `huobi-BTCUSDT` , **base**为 `ETH` , **quote**为 `BTC` ，**middle**为 `USDT` 。需要三个相应交易所的API密钥，以及每次下单的交易数量。
 
@@ -39,7 +39,7 @@ module.exports = {
     isExecutor: true,
     isReadonly: false,
     initialState: "watch",
-    feeRate: 0.002,
+    feeRate: 0.001,
     OptionDefinition: {
         type: "object",
         fields: [{
@@ -209,8 +209,8 @@ module.exports = {
 
 ```
 module.exports = {
-    ...
-    atCreateOrder(stale, direction) {
+	...
+	atCreateOrder(stale, direction) {
         let shot = this.requirements.shotA.shot
         let depth = this.requirements.depthA.depth
         let runtime = this.requirements.marketA.runtime
@@ -261,7 +261,8 @@ module.exports = {
             }
         })
     },
-    ...
+	...
 }
 ```
 
+### [完整实现](https://github.com/bladehubdocs/bladehub-doc-cn/blob/master/strategies/triangular_advance.executor.js)
