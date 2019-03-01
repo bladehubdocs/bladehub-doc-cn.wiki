@@ -3,7 +3,8 @@
 * [客户端使用手册](Desktop-User-Guide)
 
 ### 策略教程
-* [策略入门](Get-Started)
+* [简单移动平均线策略简介](Simple-Moving-Average)
+* [策略入门-简单移动平均线策略](Get-Started)
 * [三角套利策略-入门篇](Triangular-Arbitrage)
 * [三角套利策略-进阶篇](Triangular-Arbitrage-Advance)
 
