@@ -12,7 +12,6 @@
 ### Linux
 解压 zip 文件，通过终端运行 BladeHub。
 
-
 ## 登录注册
 使用邮箱、用户名注册登录。
 
@@ -23,12 +22,15 @@
 
 后台服务会当前设备运行，客户端退出时会自动退出全部后台服务。
 
-可以点击“启动”，手动启动服务
+可以点击“启动”，手动启动服务。
+
 ![启动服务](https://github.com/bladehubdocs/bladehub-doc-cn/blob/master/desktop-user-manual/start-entry.png)
 
 ## 打开量化策略平台
 
-服务启动成功后点击“打开”，会在系统浏览器环境中打开**量化策略平台**界面。策略平台会自动登录并自动连接（重连）至本地服务。
+服务启动成功后点击“打开”，会在系统浏览器环境中打开**量化策略平台**使用界面。
+
+策略平台会自动登录并自动连接（重连）至本地服务。
 
 ![打开服务](https://github.com/bladehubdocs/bladehub-doc-cn/blob/master/desktop-user-manual/open-entry.png)
 
