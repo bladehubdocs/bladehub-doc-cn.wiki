@@ -35,7 +35,7 @@ Executor 是具体执行策略的工具。在 BladeHub 中，我们可以通过 
 ### Executor 文件
 在 BladeHub 系统中，我们的策略以策略文件（即 Executor 文件）的方式编写和保存。
 
-Executor 文件目前支持用 [JavaScript] (https://developer.mozilla.org/en-US/docs/Web/JavaScript) 语言编写。
+Executor 文件目前支持用 [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) 语言编写。
 
 
 <a id="markdown-executor-实例" name="executor-实例"></a>
