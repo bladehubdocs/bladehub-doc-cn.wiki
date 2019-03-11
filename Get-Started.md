@@ -461,10 +461,6 @@ atCreateOrder(stale, info) {
 
 ![创建回测 Bucket](https://github.com/bladehubdocs/bladehub-doc-cn/blob/master/get-started/sma-configure-executor.png)
 
-* 填写在策略中[定义生成的配置（Option）](#通过-optiondefinition-实现可视化配置)
-
-![创建回测 Bucket](https://github.com/bladehubdocs/bladehub-doc-cn/blob/master/get-started/sma-configure-executor.png)
-
 * 初次使用交易所密钥需要初始化保护密钥信息的**本地密码**
 
 ![初始化本地密码](https://github.com/bladehubdocs/bladehub-doc-cn/blob/master/get-started/sma-create-local-password.png)
@@ -493,7 +489,7 @@ atCreateOrder(stale, info) {
 ### 查看运行结果
 * 我们可以在代码编辑器右边的 **策略调试工具** 中查看运行结果
 * **运行日志**会显示系统和 `log()` 方法打印出来的日志结果
-* **订单**会显示策略运行中创建的交易订单列表
+* **Orders**会显示策略运行中创建的交易订单列表
 
 ![调试订单信息](https://github.com/bladehubdocs/bladehub-doc-cn/blob/master/get-started/sma-debug-order-list.png)
 
