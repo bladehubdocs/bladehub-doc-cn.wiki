@@ -29,7 +29,7 @@
 
 <a id="markdown-概念" name="概念"></a>
 ## 概念
-Executor 是具体执行策略的工具。在 BladeHub 中，我们可以通过 [Bucket/Decider/Executor](Bucket-Decider-Executor) 结合的模式，来完成策略的编写、执行、测试和统计等。
+Executor 是具体执行策略的工具。在 BladeHub 中，我们可以通过 Executor 和 Bucket 结合的方式，来完成策略的开发、执行、测试和统计等。
 
 <a id="markdown-executor-文件" name="executor-文件"></a>
 ### Executor 文件
@@ -40,7 +40,9 @@ Executor 文件目前支持用 [JavaScript] (https://developer.mozilla.org/en-US
 
 <a id="markdown-executor-实例" name="executor-实例"></a>
 ### Executor 实例
-编写好的 Executor 文件，可以通过 Dicider 来在系统中执行。为了区分编写的 Executor 文件，我们把在系统中执行的 Executor 称作 Executor 实例。
+编写好的 Executor 文件，可以被添加至 Bucket 来在系统中执行。为了区分 Executor 文件，我们把在系统中执行的 Executor 称作 Executor 实例。
+
+自然地，可以从一个 Executor 文件创建和执行多个 Executor 实例。
 
 
 <a id="markdown-executor-文件作为模块输出" name="executor-文件作为模块输出"></a>
@@ -162,9 +164,9 @@ module.exports = {
 状态机为策略的编写和调试带来了很多好处：
 
 * 随时暂停、启动策略
-* 更新代码后重启，可以从中断状态处恢复运行，保存原来的状态和数据
+* 更新代码文件后重启实例，可以从中断状态处恢复运行，保存原来的运行状态和数据
 * 调试方便，即使不添加额外的运行日志，也可以知道当前策略的运行状态信息
-* 便于将来提供可视化编程，模块化部署等
+* 为可视化编程，模块化部署等扩展功能提供基础
 
 ***
 
