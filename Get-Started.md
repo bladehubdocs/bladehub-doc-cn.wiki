@@ -22,15 +22,15 @@
     - [使用 JavaScript 语言](#使用-javascript-语言)
     - [使用状态机](#使用状态机)
 - [编写策略代码](#编写策略代码)
-    - [SMA 策略交易方法](#sma-策略交易方法)
+    - [SMA 策略](#sma-策略)
     - [Executor 文件基本结构](#executor-文件基本结构)
     - [在 `setup()` 方法中定义 `TradeContext`](#在-setup-方法中定义-tradecontext)
     - [通过 `Requirement` 获取数据](#通过-requirement-获取数据)
-    - [在 `nextTick()` 方法中计算平均价格](#在-nexttick-方法中计算平均价格)
+    - [在 `nextTick()` 时计算平均价格](#在-nexttick-时计算平均价格)
     - [通过 `OptionDefinition` 实现可视化配置](#通过-optiondefinition-实现可视化配置)
     - [使用 `ExchangeRuntime` 实现订单交易](#使用-exchangeruntime-实现订单交易)
     - [使用 `setState()` 方法触发 `createOrder`](#使用-setstate-方法触发-createorder)
-    - [[完整实现](https://github.com/bladehubdocs/bladehub-doc-cn/blob/master/strategies/sma.executor.js)](#完整实现httpsgithubcombladehubdocsbladehub-doc-cnblobmasterstrategiessmaexecutorjs)
+    - [完整实现](#完整实现)
 - [运行策略回测](#运行策略回测)
     - [创建回测 **Bucket**](#创建回测-bucket)
     - [选择并运行 **Executor**](#选择并运行-executor)
@@ -48,7 +48,7 @@
 ## 创建策略文件
 <a id="markdown-进入策略平台" name="进入策略平台"></a>
 ### 进入策略平台
-运行 [桌面客户端](bladehub.io/download)，从客户端运行并打开 **量化策略平台**。
+运行 [桌面客户端](bladehub.io/download)，从客户端运行并打开**量化策略平台**。
 
 客户端使用可以参考 [客户端使用手册](https://github.com/bladehubdocs/bladehub-doc-cn/wiki/Desktop-User-Guide)。
 
@@ -56,7 +56,7 @@
 ### 创建一个新的策略文件
 在 BladeHub 系统中，策略以 **Executor** 的方式来定义。编写好的 Executor 可以配合 **Bucket** 来运行策略。
 
-点击**打开策略管理**，从文件树创建一个新的策略文件。输入策略名称，比如 `sma`，系统会创建对应的 `sma.executor.js` 文件。
+点击**打开策略管理**，从文件树创建一个新的策略文件。输入策略名称，比如 `sma`，系统会创建对应的 `sma.executor.js` 策略文件。
 
 文件创建成功后，会自动在策略代码编辑器中打开。
 
@@ -73,9 +73,11 @@ Executor 使用 **状态机** 的方式来维护运行状态，我们可以通�
 
 <a id="markdown-编写策略代码" name="编写策略代码"></a>
 ## 编写策略代码
-<a id="markdown-sma-策略交易方法" name="sma-策略交易方法"></a>
-### SMA 策略交易方法
-运用 SMA 可以有不同的交易方法，这里我们实现最简单的一种：
+<a id="markdown-sma-策略" name="sma-策略"></a>
+### SMA 策略
+运用 MA 可以实现不同的交易策略，这里我们实现一个简单双均线策略。这里说的简单是指在求价格平均值的时候采用算术平均，即求和再除以总数，而不是加权移动平均，指数加权移动平均等。
+
+具体的交易策略：
 
 1. 构建两条价格均线，我们分别称为短期均线和长期均线
 2. 两条价格均线相交时，如果短期价格大于长期价格则买进，反之卖出
@@ -169,8 +171,8 @@ setup() {
 
 ```
 
-<a id="markdown-在-nexttick-方法中计算平均价格" name="在-nexttick-方法中计算平均价格"></a>
-### 在 `nextTick()` 方法中计算平均价格
+<a id="markdown-在-nexttick-时计算平均价格" name="在-nexttick-时计算平均价格"></a>
+### 在 `nextTick()` 时计算平均价格
 
 为了计算每个 `tick` 的平均价格`longPrices` 和 `shortPrices`，我们需要用到：
 
@@ -429,8 +431,9 @@ atCreateOrder(stale, info) {
 ```
 
 
-<a id="markdown-完整实现httpsgithubcombladehubdocsbladehub-doc-cnblobmasterstrategiessmaexecutorjs" name="完整实现httpsgithubcombladehubdocsbladehub-doc-cnblobmasterstrategiessmaexecutorjs"></a>
-### [完整实现](https://github.com/bladehubdocs/bladehub-doc-cn/blob/master/strategies/sma.executor.js)
+<a id="markdown-完整实现" name="完整实现"></a>
+### 完整实现
+[完整的策略代码](https://raw.githubusercontent.com/bladehubdocs/bladehub-doc-cn/master/strategies/sma.executor.js)
 
 ***
 
@@ -439,8 +442,8 @@ atCreateOrder(stale, info) {
 <a id="markdown-创建回测-bucket" name="创建回测-bucket"></a>
 ### 创建回测 **Bucket**
 * 点击**保存**保存编写好的策略文件
-* 点击右上角**关闭**按钮来关闭**策略管理**，回到 **策略平台首页**
-* 点击**创建Bucket**按钮，填写 Bucket  名称，比如 `sma-backtest-1`
+* 点击右上角**关闭**按钮来关闭**策略编辑器**，回到 **策略平台首页**
+* 点击**创建 Bucket**按钮，填写 Bucket  名称，比如 `sma-backtest-1`
 * 选择 **Bucket** 类型，这里我们选择回测类型 `BackTest`
 * 选择回测的开始和结束时间
 * 点击**确认**按钮，完成创建

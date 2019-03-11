@@ -18,11 +18,9 @@
 ![登录](https://github.com/bladehubdocs/bladehub-doc-cn/blob/master/desktop-user-manual/login.png)
 
 ## 启动服务
-登录成功后客户端会自动启动**量化策略平台**后台服务。
+登录成功后客户端会自动启动**量化策略平台**后台服务。后台服务会当前设备运行，客户端退出时会自动退出全部后台服务。
 
-后台服务会当前设备运行，客户端退出时会自动退出全部后台服务。
-
-可以点击“启动”，手动启动服务。
+服务停止后可以点击“启动”，手动启动服务。
 
 ![启动服务](https://github.com/bladehubdocs/bladehub-doc-cn/blob/master/desktop-user-manual/start-entry.png)
 
