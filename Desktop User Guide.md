@@ -4,13 +4,13 @@
 下载最新版本客户端： http://bladehub.io/download
 
 ### Windows
-解压 zip 文件，运行 BladeHub.exe
+解压 zip 文件，运行 BladeHub.exe。
 
 ### macOS 
-双击打开 dmg 文件，根据提示安装 BladeHub.app 至系统“应用（Applications） ”目录。运行 BladeHub.app
+双击打开 dmg 文件，根据提示安装 BladeHub.app 至系统“应用（Applications） ”目录。运行 BladeHub.app。
 
 ### Linux
-解压 zip 文件，通过终端运行 BladeHub
+解压 zip 文件，通过终端运行 BladeHub。
 
 
 ## 登录注册
