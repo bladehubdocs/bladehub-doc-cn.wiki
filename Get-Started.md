@@ -3,13 +3,13 @@
 
 <a id="markdown-开始之前" name="开始之前"></a>
 ## 开始之前
-这篇教程会使用 [Bladehub](http://terminal.bladehub.io/) 量化策略平台来实现一个 **SMA** （Simple Moving Average，简单移动平均线）量化交易策略，并在 [Bladehub](http://terminal.bladehub.io/) 提供的回测系统中尝试运行该策略。
+这篇教程会使用 BladeHub 量化策略平台来实现一个 **SMA** （Simple Moving Average，简单移动平均线）量化交易策略，并在 BladeHub 提供的回测系统中尝试运行该策略。
 
 我们可以同时参考：
 * [BladeHub 使用手册](User-Guide)
 * [BladeHub 基本概念](Concepts)
 
-实际在 [BladeHub](http://terminal.bladehub.io/)系统 中编写和运行我们的第一个 [BladeHub](http://terminal.bladehub.io/) 量化交易策略。
+实际在 BladeHub系统 中编写和运行我们的第一个 BladeHub 量化交易策略。
 
 这篇策略教程将包含：
 
@@ -30,10 +30,10 @@
     - [通过 `OptionDefinition` 实现可视化配置](#通过-optiondefinition-实现可视化配置)
     - [使用 `ExchangeRuntime` 实现订单交易](#使用-exchangeruntime-实现订单交易)
     - [使用 `setState()` 方法触发 `createOrder`](#使用-setstate-方法触发-createorder)
-    - [完整实现](#完整实现)
+    - [[完整实现](https://github.com/bladehubdocs/bladehub-doc-cn/blob/master/strategies/sma.executor.js)](#完整实现httpsgithubcombladehubdocsbladehub-doc-cnblobmasterstrategiessmaexecutorjs)
 - [运行策略回测](#运行策略回测)
-    - [创建回测 `Bucket`](#创建回测-bucket)
-    - [选择并运行 `Executor`](#选择并运行-executor)
+    - [创建回测 **Bucket**](#创建回测-bucket)
+    - [选择并运行 **Executor**](#选择并运行-executor)
     - [查看运行状态](#查看运行状态)
     - [打印运行日志调试策略](#打印运行日志调试策略)
     - [编辑并重启策略](#编辑并重启策略)
@@ -48,20 +48,22 @@
 ## 创建策略文件
 <a id="markdown-进入策略平台" name="进入策略平台"></a>
 ### 进入策略平台
-浏览器打开 [策略平台](http://terminal.bladehub.io/bucket)，然后选择一个 **连接点** 来连接至该连接点。 
+运行 [桌面客户端](bladehub.io/download)，从客户端运行并打开 **量化策略平台**。
+
+客户端使用可以参考 [客户端使用手册](https://github.com/bladehubdocs/bladehub-doc-cn/wiki/Desktop-User-Guide)。
 
 <a id="markdown-创建一个新的策略文件" name="创建一个新的策略文件"></a>
 ### 创建一个新的策略文件
-在 [BladeHub](http://terminal.bladehub.io/) 系统中，策略以 **Executor** 的方式来定义。编写好的 Executor 可以配合 **Bucket** 来运行策略。
+在 BladeHub 系统中，策略以 **Executor** 的方式来定义。编写好的 Executor 可以配合 **Bucket** 来运行策略。
 
 点击**打开策略管理**，从文件树创建一个新的策略文件。输入策略名称，比如 `sma`，系统会创建对应的 `sma.executor.js` 文件。
 
 文件创建成功后，会自动在策略代码编辑器中打开。
 
-<a id="markdown-使用-javascript-语言" name="使用-javascript-语言"></a>
 
+<a id="markdown-使用-javascript-语言" name="使用-javascript-语言"></a>
 ### 使用 JavaScript 语言
-在 [BladeHub](http://terminal.bladehub.io/) 系统中，量化策略使用  [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) 语言来编写。没有使用过 JS 语言也不用担心，它足够简单，我们可以边实现策略边熟悉一些基本语法。
+在 BladeHub 系统中，量化策略使用 [JavaScript](https://developer.mozilla.org/en-US/docs/Web/JavaScript) 语言来编写。没有使用过 JS 语言也不用担心，它足够简单，我们可以边实现策略边熟悉一些基本语法。
 
 <a id="markdown-使用状态机" name="使用状态机"></a>
 ### 使用状态机
@@ -133,7 +135,7 @@ setup() {
 
 <a id="markdown-通过-requirement-获取数据" name="通过-requirement-获取数据"></a>
 ### 通过 `Requirement` 获取数据
-在 [BladeHub](http://terminal.bladehub.io/) 系统中，我们可以通过 [[Requirement]] 来获取系统提供的各种系统数据。这里我们获取 **trades**（最近时段的交易订单）数据，用于后续计算平均价格。
+在 BladeHub 系统中，我们可以通过 [[Requirement]] 来获取系统提供的各种系统数据。这里我们获取 **trades**（最近时段的交易订单）数据，用于后续计算平均价格。
 
 `Requirement` 需要用到之前定义的 `TradeContext`。同时我们为长期均线、短期均线分别定义两个 `Requirement`，分别为 `longTrades` 和 `shortTrades`。通过设置不同的 `duration` （时段）来获取不同时段内的交易订单，这里我们分别设置为 30 分钟和10 分钟。 
 
@@ -186,12 +188,12 @@ setup() {
 atWatch() {
     this.nextTick(() => {
         let longTrades =  this.requirements.longTrades
-        let longPrices = longTrades.datas.map((trade)=>{
+        let longPrices = longTrades.trades.map((trade)=>{
             return trade.price
         })
         
         let shortTrades =  this.requirements.shortTrades
-        let shortPrices = shortTrades.datas.map((trade)=>{
+        let shortPrices = shortTrades.trades.map((trade)=>{
             return trade.price
         })
     })
@@ -234,7 +236,7 @@ atWatch() {
 ### 通过 `OptionDefinition` 实现可视化配置
 前面我们通过代码在定义了策略`Requirement` 需要的 `TradeContext` 参数，这样更换交易所或者交易对时，只能重新修改 Executor 文件。
 
-为此，[BladeHub](http://terminal.bladehub.io/) 系统提供了 [[OptionDefinition]] ，我们可以通过定义 `OptionDefinition` 来生成可视化的表单。`OptionDefinition` 可以定义一个或者多个不同类型 **Definition** ，每个 **Definition** 将生成一个相应类型的表单项。
+为此，BladeHub 系统提供了 [[OptionDefinition]] ，我们可以通过定义 `OptionDefinition` 来生成可视化的表单。`OptionDefinition` 可以定义一个或者多个不同类型 **Definition** ，每个 **Definition** 将生成一个相应类型的表单项。
 
 策略初始化之前会显示对应表单，从而通过填写表单的形式将需要用到的数据（比如 `TradeContext`）传递给 Executor。
 
@@ -321,7 +323,7 @@ setup() {
 
 <a id="markdown-使用-exchangeruntime-实现订单交易" name="使用-exchangeruntime-实现订单交易"></a>
 ### 使用 `ExchangeRuntime` 实现订单交易
-在 [BladeHub](http://terminal.bladehub.io/) 系统中，我们可以使用 [[ExchangeRuntime]] 提供的 API 来实现订单交易。`ExchangeRuntime` 将各交易所参差不齐的 API 进行封装，使**交易 API** 对调用者透明。
+在 BladeHub 系统中，我们可以使用 [[ExchangeRuntime]] 提供的 API 来实现订单交易。`ExchangeRuntime` 将各交易所参差不齐的 API 进行封装，使**交易 API** 对调用者透明。
 
 这里我们通过前面定义的`this.requirements.market.runtime` 获取需要的 `ExchangeRuntime`，然后增加一个 `createOrder` 状态来发起订单交易：
 * 增加 `atCreateOrder()` 状态处理方法，接受订单信息作为参数
@@ -427,7 +429,7 @@ atCreateOrder(stale, info) {
 ```
 
 
-<a id="markdown-完整实现" name="完整实现"></a>
+<a id="markdown-完整实现httpsgithubcombladehubdocsbladehub-doc-cnblobmasterstrategiessmaexecutorjs" name="完整实现httpsgithubcombladehubdocsbladehub-doc-cnblobmasterstrategiessmaexecutorjs"></a>
 ### [完整实现](https://github.com/bladehubdocs/bladehub-doc-cn/blob/master/strategies/sma.executor.js)
 
 ***
