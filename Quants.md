@@ -1,9 +1,8 @@
 # 量化策略
 
+BladeHub 量化策略系统自带了一系列容易理解和使用的编程接口（API），让策略的开发和调试变得更加简单。
 
-BladeHub 的策略系统定义并实现了一系列简单使用的编程接口（API）来让量化策略的开发和测试变得更加容易。
-
-策略系统支持的 API 包括：
+策略系统 API 包括：
 
 
 - [[Executor]]
@@ -11,3 +10,4 @@ BladeHub 的策略系统定义并实现了一系列简单使用的编程接口�
 - [[Requirement]]
 - [[OptionDefinition]]
 - [[Signal]]
+- [[Plots]]
