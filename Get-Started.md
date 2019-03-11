@@ -137,7 +137,7 @@ setup() {
 ### 通过 `Requirement` 获取数据
 在 BladeHub 系统中，我们可以通过 [[Requirement]] 来获取系统提供的各种系统数据。这里我们获取 **trades**（最近时段的交易订单）数据，用于后续计算平均价格。
 
-`Requirement` 需要用到之前定义的 `TradeContext`。同时我们为长期均线、短期均线分别定义两个 `Requirement`，分别为 `longTrades` 和 `shortTrades`。通过设置不同的 `duration` （时段）来获取不同时段内的交易订单，这里我们分别设置为 30 分钟和10 分钟。 
+`Requirement` 需要用到之前定义的 `TradeContext`。同时我们为长期均线、短期均线分别定义两个 `Requirement`，分别为 `longTrades` 和 `shortTrades`。通过设置不同的 `duration` （时段）来获取不同时段内的交易订单，这里我们分别设置为30分钟（30 * 60 * 1000 ms）和10分钟（10 * 60 * 1000 ms）。 
 
 代码示例：
 
