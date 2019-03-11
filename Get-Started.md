@@ -32,9 +32,7 @@
     - [使用 `setState()` 方法触发 `createOrder`](#使用-setstate-方法触发-createorder)
     - [完整实现](#完整实现)
 - [运行策略回测](#运行策略回测)
-    - [创建回测 **Bucket**](#创建回测-bucket)
-    - [选择并运行 **Executor**](#选择并运行-executor)
-    - [查看运行状态](#查看运行状态)
+    - [创建 Executor 实例](#创建-executor-实例)
     - [打印运行日志调试策略](#打印运行日志调试策略)
     - [编辑并重启策略](#编辑并重启策略)
     - [查看运行结果](#查看运行结果)
@@ -352,7 +350,8 @@ atCreateOrder(stale, info) {
 // ...
 ```
 
-*状态处理方法参数的说明*
+**状态处理方法参数的说明**
+
 状态处理方法的第一个参数为 `stale`，这里我们使用第二个参数 `info` 来传递订单信息。
 
 <a id="markdown-使用-setstate-方法触发-createorder" name="使用-setstate-方法触发-createorder"></a>
@@ -395,7 +394,8 @@ atWatch() {
 //...
 ```
 
-*订单价格的说明*
+**订单价格的说明**
+
 `ExchangeRuntime` 的 `createOrder()` 方法的参数**总是**要包含价格（期望价格）字段 `price` 。保证总是可以计算出订单 **滑点（Slippage）**。即使是市价单（`marketOnly: true`）。
 
 通常可以使用 `shot` 类型的 `Requirement` 获取到的买一卖一信息计算合适的 `price`。这里我们直接使用 `shot.sell1` 作为买单价格， `shot.buy1` 作为卖单价格。
@@ -433,34 +433,47 @@ atCreateOrder(stale, info) {
 
 <a id="markdown-完整实现" name="完整实现"></a>
 ### 完整实现
-[完整的策略代码](https://raw.githubusercontent.com/bladehubdocs/bladehub-doc-cn/master/strategies/sma.executor.js)
+[SMA 策略文件](https://raw.githubusercontent.com/bladehubdocs/bladehub-doc-cn/master/strategies/sma.executor.js)
 
 ***
 
 <a id="markdown-运行策略回测" name="运行策略回测"></a>
 ## 运行策略回测
-<a id="markdown-创建回测-bucket" name="创建回测-bucket"></a>
-### 创建回测 **Bucket**
-* 点击**保存**保存编写好的策略文件
-* 点击右上角**关闭**按钮来关闭**策略编辑器**，回到 **策略平台首页**
-* 点击**创建 Bucket**按钮，填写 Bucket  名称，比如 `sma-backtest-1`
-* 选择 **Bucket** 类型，这里我们选择回测类型 `BackTest`
-* 选择回测的开始和结束时间
-* 点击**确认**按钮，完成创建
+<a id="markdown-创建-executor-实例" name="创建-executor-实例"></a>
+### 创建 Executor 实例
+* 点击策略编辑器右边调试器`+`按钮，创建一个新的 Executor 实例
+
+![创建 Executor 实例](https://github.com/bladehubdocs/bladehub-doc-cn/blob/master/get-started/sma-create-executor-instance.png)
+
+* 创建一个新的 Bucket
+
+![创建 Bucket](https://github.com/bladehubdocs/bladehub-doc-cn/blob/master/get-started/sma-create-bucket.png)
+
+* 选择 `回测（BackTest）`类型
+
+* 回测时间选择过去1天
+
+![创建回测 Bucket](https://github.com/bladehubdocs/bladehub-doc-cn/blob/master/get-started/sma-create-backtest-bucket.png)
+
+* 点击确定创建 Bucket 和 Executor 实例
+
+* 填写在策略中[定义生成的配置（Option）](#通过-optiondefinition-实现可视化配置)
+
+![创建回测 Bucket](https://github.com/bladehubdocs/bladehub-doc-cn/blob/master/get-started/sma-configure-executor.png)
+
+* 填写在策略中[定义生成的配置（Option）](#通过-optiondefinition-实现可视化配置)
+
+![创建回测 Bucket](https://github.com/bladehubdocs/bladehub-doc-cn/blob/master/get-started/sma-configure-executor.png)
+
+* 初次使用交易所密钥需要初始化保护密钥信息的**本地密码**
+
+![初始化本地密码](https://github.com/bladehubdocs/bladehub-doc-cn/blob/master/get-started/sma-create-local-password.png)
+
+* 因为是回测模式运行，我们可以添加一个测试密钥
+
+![添加密钥](https://github.com/bladehubdocs/bladehub-doc-cn/blob/master/get-started/sma-create-api-credential.png)
 
 
-<a id="markdown-选择并运行-executor" name="选择并运行-executor"></a>
-### 选择并运行 **Executor**
-* 点击刚刚创建好的 **Bucket**
-* 点击**添加Executor**按钮，这里我们选择刚刚编写好的 `sma`
-* 填写我们在 **Executor** 的 **OptionDefinition** 中定义好的表单项
-* 点击**确认按钮**
-
-<a id="markdown-查看运行状态" name="查看运行状态"></a>
-### 查看运行状态
-* 点击 **Bucket** 展开详细信息
-* 点击 `sma` 策略下的**编辑**按钮，打开策略管理
-* 点击顶部回测工具栏的**继续**按钮，运行回测
 
 
 <a id="markdown-打印运行日志调试策略" name="打印运行日志调试策略"></a>
@@ -468,6 +481,8 @@ atCreateOrder(stale, info) {
 * 我们可以在策略代码中用 `log() 方法` 打印日志信息，比如 **完整实现** 中我们在 `atCreateOrder()` 中添加了 `this.log("order", order)` 来打印订单数据 
 * 在代码编辑器右边的 **调试工具** 中，我们可以查看打印出来的运行日志
 * 我们也可以自行修改策略文件，在其他地方打印运行信息
+
+![调试日志信息](https://github.com/bladehubdocs/bladehub-doc-cn/blob/master/get-started/sma-debug-log.png)
 
 
 <a id="markdown-编辑并重启策略" name="编辑并重启策略"></a>
@@ -479,6 +494,8 @@ atCreateOrder(stale, info) {
 * 我们可以在代码编辑器右边的 **策略调试工具** 中查看运行结果
 * **运行日志**会显示系统和 `log()` 方法打印出来的日志结果
 * **订单**会显示策略运行中创建的交易订单列表
+
+![调试订单信息](https://github.com/bladehubdocs/bladehub-doc-cn/blob/master/get-started/sma-debug-order-list.png)
 
 <a id="markdown-查看回测结果" name="查看回测结果"></a>
 ### 查看回测结果
