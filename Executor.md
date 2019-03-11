@@ -49,7 +49,7 @@ Executor 文件目前支持用 [JavaScript](https://developer.mozilla.org/en-US/
 ### Executor 文件作为模块输出
 BladeHub 系统使用了模块化方式来组织代码。一个 Executor 会被封装为一个单独的模块（Module）。
 
-我们可以通过简单的模块输出语法 `module.exports = {}` 来定义 Executor 模块的输出接口，这样编写好的 Executor 文件就能够以模块的形式由系统的其他模块（比如 Decider 等）加载和使用。
+我们可以通过简单的模块输出语法 `module.exports = {}` 来定义 Executor 模块的输出接口，这样编写好的 Executor 文件就能够以模块的形式由系统的其他模块（比如 Bucket 等）加载和使用。
 
 一个最简单的 Executor 文件：
 ```
