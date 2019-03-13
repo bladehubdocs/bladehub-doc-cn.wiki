@@ -49,13 +49,13 @@
 ## 创建策略文件
 <a id="markdown-进入策略平台" name="进入策略平台"></a>
 ### 进入策略平台
-运行 [桌面客户端](bladehub.io/download)，从客户端运行并打开**量化策略平台**。
+运行[桌面客户端](bladehub.io/download)，从客户端运行并打开**量化策略平台**。
 
-客户端使用可以参考 [客户端使用手册](https://github.com/bladehubdocs/bladehub-doc-cn/wiki/Desktop-User-Guide)。
+客户端使用可以参考[客户端使用手册](https://github.com/bladehubdocs/bladehub-doc-cn/wiki/Desktop-User-Guide)。
 
 <a id="markdown-创建一个新的策略文件" name="创建一个新的策略文件"></a>
 ### 创建一个新的策略文件
-在 BladeHub 系统中，策略以 **Executor** 的方式来定义。编写好的 Executor 可以配合 **Bucket** 来运行策略。
+在 BladeHub 系统中，策略以 **Executor** 的形式来定义。编写好的 Executor 可以配合 **Bucket** 来运行策略。
 
 点击**打开策略管理**，从文件树创建一个新的策略文件。输入策略名称，比如 `sma`，系统会创建对应的 `sma.executor.js` 策略文件。
 
