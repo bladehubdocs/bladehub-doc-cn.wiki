@@ -10,7 +10,7 @@
 * [BladeHub 客户端使用手册](Desktop-User-Guide)
 * [BladeHub 基本概念](Concepts)
 
-随后我们将一起开发完成在 BladeHub 上第一个成功运行的量化策略！
+接下来我们将一起完成第一个 BladeHub 量化策略，并且成功运行它！
 
 ***
 
