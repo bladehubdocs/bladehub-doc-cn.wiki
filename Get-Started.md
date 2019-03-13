@@ -5,11 +5,10 @@
 ## 开始之前
 这篇教程会使用 BladeHub 量化策略平台来实现一个 **SMA** （Simple Moving Average，简单移动平均线）量化交易策略，并在 BladeHub 提供的回测系统中尝试运行该策略。
 
-我们可以同时参考：
-* [BladeHub 使用手册](User-Guide)
-* [BladeHub 基本概念](Concepts)
+开始之前可以先安装 [BladeHub 客户端](https://bladehub.io/download)和简单了解 BladeHub 系统的基本概念：
 
-实际在 BladeHub系统 中编写和运行我们的第一个 BladeHub 量化交易策略。
+* [BladeHub 客户端使用手册](Desktop-User-Guide)
+* [BladeHub 基本概念](Concepts)
 
 这篇策略教程将包含：
 
