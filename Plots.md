@@ -81,4 +81,4 @@ this.plots.plotTwo.data=a%10+2
 当策略的运行时间较长时,plots中的数据量会很容易的达到百万级以上.
 此时出于数据传输和图表渲染的性能考虑,后台会对数据进行`缩减采样(downSampling)`处理.一定程度上会影响数据精度.
 如果有关键数据不希望被处理,可以使用`mark` 
-详见 mark(此处应是一段链接).
+详见 [Mark](https://github.com/bladehubdocs/bladehub-doc-cn/wiki/Plot-Mark)
