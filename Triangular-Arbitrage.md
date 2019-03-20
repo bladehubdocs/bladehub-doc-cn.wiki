@@ -321,4 +321,4 @@ getTradeSides(direction) {
 ```
 
 
-### [完整实现](https://github.com/bladehubdocs/bladehub-doc-cn/blob/master/strategies/triangular.strategy.js)
+### [完整实现](https://github.com/bladehubdocs/bladehub-doc-cn/blob/master/strategies/triangular.executor.js)
