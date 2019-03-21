@@ -161,10 +161,9 @@ depth:Depth[]
 * 订单信息的数据结构详见[Bladehub系统基本入门](https://github.com/NStal/bladehub-doc-cn/wiki/%E7%AD%96%E7%95%A5%E4%B9%A6%E5%86%99%E5%85%A5%E9%97%A8)中的`MyOrder`
 * 声明
 ```javascript
-key
-//交易所的key
-secret
-//交易所的secret
+credential
+//交易所的credential
+
 ```
 * 返回
 ```javascript
